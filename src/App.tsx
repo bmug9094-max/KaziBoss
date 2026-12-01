@@ -10,7 +10,7 @@ import PasswordRecoverySheet from './features/profile/PasswordRecoverySheet';
 import ProfileTab from './features/profile/ProfileTab';
 import ToolsTab from './features/tools/ToolsTab';
 import FeedbackSheet from './features/feedback/FeedbackSheet';
-import { onGoTo, onOpenAuth, type AuthReason } from './lib/ui';
+import { onGoTo, onOpenAuth, type AuthReason, type AuthMode } from './lib/ui';
 
 const TABS: TabId[] = ['play', 'learn', 'tools', 'profile'];
 
@@ -25,7 +25,7 @@ export default function App() {
   // relancer l'effet même si l'onglet ne change pas.
   const pendingAnchor = useRef<string | null>(null);
   const [navTick, setNavTick] = useState(0);
-  const [auth, setAuth] = useState<{ open: boolean; reason: AuthReason }>({ open: false, reason: 'default' });
+  const [auth, setAuth] = useState<{ open: boolean; reason: AuthReason; mode?: AuthMode }>({ open: false, reason: 'default', mode: 'signup' });
 
   // Navigation demandée depuis n'importe quel écran (ex. offre affichée après une faillite).
   useEffect(
@@ -37,7 +37,7 @@ export default function App() {
       }),
     [],
   );
-  useEffect(() => onOpenAuth((reason) => setAuth({ open: true, reason })), []);
+  useEffect(() => onOpenAuth((detail) => setAuth({ open: true, reason: detail.reason, mode: detail.mode || 'signup' })), []);
 
   // Haut de page à chaque onglet, ou défilement jusqu'à l'ancre demandée.
   useEffect(() => {
@@ -70,7 +70,7 @@ export default function App() {
         </main>
         <BottomNav active={tab} onChange={setTab} />
         <Toasts />
-        <AuthSheet open={auth.open} reason={auth.reason} onClose={() => setAuth((a) => ({ ...a, open: false }))} />
+        <AuthSheet open={auth.open} reason={auth.reason} initialMode={auth.mode} onClose={() => setAuth((a) => ({ ...a, open: false }))} />
         <PasswordRecoverySheet />
         <FeedbackSheet />
       </div>

@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion';
-import { CalendarDays, Cloud, Play, Zap } from 'lucide-react';
+import { CalendarDays, Cloud, Gift, Play, Zap } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { getSector, isSectorUnlocked, sectorUnlockKey } from '../../config/sectors';
 import { ENERGY_REFILL_AMOUNT, SIGNUP_BONUS } from '../../config/shop';
 import { openAuth } from '../../lib/ui';
+import WelcomeHero from './WelcomeHero';
 import {
   MAX_DAYS,
   NEW_RUN,
@@ -127,34 +128,40 @@ export default function PlayTab() {
 
   // ───────── Intro ─────────
   if (run.status === 'intro') {
+    // Visiteur non connecté : écran d'accueil et d'onboarding haute conversion
+    if (!user) {
+      return (
+        <WelcomeHero
+          onSignup={() => openAuth('default', 'signup')}
+          onLogin={() => openAuth('default', 'signin')}
+          onStartDemo={begin}
+        />
+      );
+    }
+
     return (
       <div className="flex flex-col gap-4">
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="card overflow-hidden">
-          <div className="bg-gradient-to-br from-gold/25 via-transparent to-emerald/15 p-6">
+          <div className="bg-gradient-to-br from-gold/20 via-transparent to-emerald/10 p-5">
             <p className="text-xs font-extrabold uppercase tracking-widest text-gold">{L('Simulation terrain', 'Field simulation')}</p>
-            <h1 className="mt-2 text-3xl font-extrabold leading-tight">
+            <h1 className="mt-2 text-2xl font-extrabold leading-tight">
               {L('30 jours pour devenir', '30 days to become')} <span className="text-gold">KaziBoss</span>
             </h1>
-            <p className="mt-2 text-[15px] text-ink/80">
+            <p className="mt-2 text-sm text-ink/80">
               {L('Tu ouvres ta boutique avec', 'You open your shop with')} <b>{usd(100)}</b>.{' '}
               {L(
-                'Chaque jour, une décision. Garde tes 4 jauges au-dessus de zéro… et apprends de chaque choix.',
-                'One decision every day. Keep your 4 gauges above zero… and learn from every choice.',
+                'Chaque jour, une décision pour faire prospérer ta boutique et garder tes 4 jauges saines.',
+                'One decision each day to grow your shop and keep your 4 gauges healthy.',
               )}
             </p>
           </div>
-          <div className="px-5 pb-5">
+          <div className="px-5 pb-4">
             <GaugeBar gauges={NEW_RUN.gauges} />
-            <ul className="mt-4 space-y-1.5 text-sm text-ink/80">
-              <li>{L('👈 Glisse à gauche pour le choix A, 👉 à droite pour le B.', '👈 Swipe left for choice A, 👉 right for B.')}</li>
-              <li>{L("● Un point au-dessus d'une jauge = elle va bouger (gros point = gros impact).", '● A dot above a gauge = it will move (big dot = big impact).')}</li>
-              <li>{L('🛒 Chaque soir, ton stock se vend selon ta réputation.', '🛒 Every evening, your stock sells according to your reputation.')}</li>
-            </ul>
           </div>
         </motion.div>
 
         {profile.stats.bestScore > 0 && (
-          <p className="text-center text-sm text-muted">
+          <p className="text-center text-xs font-semibold text-muted">
             {L('Meilleur score :', 'Best score:')} <b className="text-gold">{profile.stats.bestScore}</b> · {L('Meilleure journée : J', 'Best day: D')}
             {profile.stats.bestDay}
           </p>
@@ -162,25 +169,27 @@ export default function PlayTab() {
 
         <SectorPicker selected={sector} onSelect={setSector} onUnlock={unlockSector} />
 
-        <button onClick={begin} className="btn-primary py-4 text-base">
+        <button onClick={begin} className="btn-primary py-4 text-base shadow-md">
           <Play size={20} className="fill-slate-900" /> {sector ? `${L('Lancer :', 'Start:')} ${getSector(sector)?.name}` : L('Ouvrir ma boutique', 'Open my shop')}
         </button>
 
         {isSupabaseConfigured && !user && (
           <button
-            onClick={() => openAuth('save')}
-            className="flex items-start gap-3 rounded-2xl border border-gold/40 bg-gold/10 p-3 text-left text-xs transition hover:bg-gold/15"
+            onClick={() => openAuth('save', 'signup')}
+            className="flex items-center justify-between gap-3 rounded-2xl border border-gold/40 bg-gold/10 p-3.5 text-left text-xs transition hover:bg-gold/15"
           >
-            <Cloud size={18} className="mt-0.5 shrink-0 text-gold" />
-            <span className="text-ink/85">
-              <b className="block text-sm text-ink">
-                {L('Sauvegarde ta progression', 'Save your progress')} · +{SIGNUP_BONUS} KaziCoins 🎁
-              </b>
-              {L(
-                'En mode invité, tout reste sur ce téléphone. Crée ton compte gratuit en 30 secondes.',
-                'In guest mode, everything stays on this phone. Create your free account in 30 seconds.',
-              )}
-            </span>
+            <div className="flex items-start gap-2.5">
+              <Cloud size={18} className="mt-0.5 shrink-0 text-gold" />
+              <div>
+                <b className="block text-sm text-ink">
+                  {L('Sauvegarde ta progression', 'Save your progress')} · +{SIGNUP_BONUS} KaziCoins 🎁
+                </b>
+                <span className="text-ink/80 text-[11px]">
+                  {L('Crée ton compte gratuit en 1 clic pour retrouver tes scores sur tous tes appareils.', 'Create your free account in 1 click to access your score on all devices.')}
+                </span>
+              </div>
+            </div>
+            <span className="btn-primary py-1.5 px-3 text-xs shrink-0 font-extrabold">{L("S'inscrire", 'Sign up')}</span>
           </button>
         )}
       </div>
@@ -207,6 +216,24 @@ export default function PlayTab() {
   // ───────── Partie en cours ─────────
   return (
     <div className="flex flex-col gap-4 short:gap-2.5">
+      {/* Incitation douce et non-intrusive à l'inscription en mode démo / invité */}
+      {!user && (
+        <div className="flex items-center justify-between gap-2.5 rounded-2xl border border-gold/40 bg-gold/10 px-3.5 py-2 text-xs">
+          <div className="min-w-0 flex items-center gap-2">
+            <Gift size={16} className="text-gold shrink-0" />
+            <p className="truncate text-[11px] font-semibold text-ink/90">
+              <b className="text-gold">+{SIGNUP_BONUS} KaziCoins</b> {L('à la création de ton compte', 'on account creation')}
+            </p>
+          </div>
+          <button
+            onClick={() => openAuth('save', 'signup')}
+            className="btn-primary rounded-xl px-2.5 py-1 text-[11px] font-extrabold shrink-0 shadow-sm"
+          >
+            {L("M'inscrire", 'Sign up')}
+          </button>
+        </div>
+      )}
+
       <div className="flex items-center justify-between">
         <p className="flex items-center gap-2 text-sm font-extrabold">
           <CalendarDays size={16} className="text-gold" /> {L('Jour', 'Day')} {run.day}

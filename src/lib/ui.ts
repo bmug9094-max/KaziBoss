@@ -5,6 +5,12 @@
 import type { TabId } from '../components/BottomNav';
 
 export type AuthReason = 'save' | 'buy' | 'leaderboard' | 'referral' | 'default';
+export type AuthMode = 'signup' | 'signin' | 'reset';
+
+export interface AuthEventDetail {
+  reason: AuthReason;
+  mode?: AuthMode;
+}
 
 const NAV = 'kaziboss:navigate';
 const AUTH = 'kaziboss:auth';
@@ -23,13 +29,20 @@ export function onGoTo(fn: (tab: TabId, anchor?: string) => void): () => void {
   return () => window.removeEventListener(NAV, h);
 }
 
-/** Ouvre la feuille de création de compte. */
-export function openAuth(reason: AuthReason = 'default'): void {
-  window.dispatchEvent(new CustomEvent(AUTH, { detail: { reason } }));
+/** Ouvre la feuille de création de compte ou de connexion. */
+export function openAuth(reason: AuthReason = 'default', mode: AuthMode = 'signup'): void {
+  window.dispatchEvent(new CustomEvent(AUTH, { detail: { reason, mode } }));
 }
 
-export function onOpenAuth(fn: (reason: AuthReason) => void): () => void {
-  const h = (e: Event) => fn((e as CustomEvent<{ reason: AuthReason }>).detail.reason);
+export function onOpenAuth(fn: (detail: AuthEventDetail) => void): () => void {
+  const h = (e: Event) => {
+    const d = (e as CustomEvent<AuthEventDetail | AuthReason>).detail;
+    if (typeof d === 'string') {
+      fn({ reason: d, mode: 'signup' });
+    } else {
+      fn(d || { reason: 'default', mode: 'signup' });
+    }
+  };
   window.addEventListener(AUTH, h);
   return () => window.removeEventListener(AUTH, h);
 }

@@ -1,4 +1,4 @@
-import { Gift, Loader2 } from 'lucide-react';
+import { Eye, EyeOff, Gift, Loader2, ShieldCheck } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import Sheet from '../../components/Sheet';
 import { LEGAL_LINKS } from '../../config/legal';
@@ -10,7 +10,7 @@ import { L } from '../../i18n';
 type Mode = 'signup' | 'signin' | 'reset';
 
 const TITLES: Record<Mode, string> = {
-  signup: L('Créer mon compte', 'Create my account'),
+  signup: L('Créer mon compte gratuit', 'Create my free account'),
   signin: L('Me connecter', 'Log in'),
   reset: L('Mot de passe oublié', 'Forgot password'),
 };
@@ -21,34 +21,39 @@ const HOOKS: Record<AuthReason, { title: string; text: string }> = L<Record<Auth
   buy: { title: 'Un compte pour ton achat', text: 'Ton pack sera lié à ton compte et restera à toi, même si tu changes de téléphone.' },
   leaderboard: { title: 'Entre dans le classement', text: 'Mesure-toi aux autres boss de ta ville et grimpe chaque semaine.' },
   referral: { title: 'Ton lien de parrainage', text: `Invite tes amis et gagne ${REFERRAL_BONUS} KaziCoins pour chaque ami qui joue.` },
-  default: { title: 'Rejoins les KaziBoss', text: 'Sauvegarde ta progression, protège ton streak et entre dans le classement de ta ville.' },
+  default: { title: 'Rejoins les KaziBoss', text: 'Sauvegarde ta progression sur tous tes appareils, protège ton streak et accède au classement.' },
 }, {
   save: { title: "Don't lose your progress", text: 'Right now, everything is saved only on this phone. An account keeps it safe in 30 seconds.' },
   buy: { title: 'An account for your purchase', text: 'Your pack will be linked to your account and stay yours, even if you change phones.' },
   leaderboard: { title: 'Join the leaderboard', text: 'Compete with the other bosses in your city and climb every week.' },
   referral: { title: 'Your referral link', text: `Invite your friends and earn ${REFERRAL_BONUS} KaziCoins for every friend who plays.` },
-  default: { title: 'Join the KaziBosses', text: 'Save your progress, protect your streak and join your city leaderboard.' },
+  default: { title: 'Join the KaziBosses', text: 'Save your progress across all devices, protect your streak and access the leaderboard.' },
 });
 
-const PERKS = [
-  { emoji: '🎁', text: L(`${SIGNUP_BONUS} KaziCoins offerts tout de suite`, `${SIGNUP_BONUS} free KaziCoins right away`) },
-  { emoji: '☁️', text: L('Ta progression sur tous tes téléphones', 'Your progress on all your phones') },
-  { emoji: '🏆', text: L('Le classement de ta ville', 'Your city leaderboard') },
-  { emoji: '🤝', text: L(`Ton lien de parrainage : +${REFERRAL_BONUS} par ami`, `Your referral link: +${REFERRAL_BONUS} per friend`) },
-];
-
-export default function AuthSheet({ open, reason = 'default', onClose }: { open: boolean; reason?: AuthReason; onClose: () => void }) {
+export default function AuthSheet({
+  open,
+  reason = 'default',
+  initialMode = 'signup',
+  onClose,
+}: {
+  open: boolean;
+  reason?: AuthReason;
+  initialMode?: Mode;
+  onClose: () => void;
+}) {
   const { signIn, signUp, signInWithGoogle, requestPasswordReset, notify, profile } = usePlayer();
-  const [mode, setMode] = useState<Mode>('signup');
+  const [mode, setMode] = useState<Mode>(initialMode);
+  const [showPassword, setShowPassword] = useState(false);
   const hook = HOOKS[reason];
 
-  // Chaque ouverture repart sur l'inscription, sans ancien message.
   useEffect(() => {
     if (open) {
-      setMode('signup');
+      setMode(initialMode);
       setMessage(null);
+      setShowPassword(false);
     }
-  }, [open]);
+  }, [open, initialMode]);
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [username, setUsername] = useState(profile.username === 'Invité' || profile.username === 'Guest' ? '' : profile.username);
@@ -65,7 +70,6 @@ export default function AuthSheet({ open, reason = 'default', onClose }: { open:
     setMessage(null);
     setBusy(true);
     const res = await signInWithGoogle();
-    // En cas de succès, le navigateur part vers Google : on ne revient ici qu'en cas d'erreur.
     setBusy(false);
     if (res.error) setMessage({ text: res.error, error: true });
   };
@@ -94,86 +98,152 @@ export default function AuthSheet({ open, reason = 'default', onClose }: { open:
     <Sheet open={open} onClose={onClose} title={mode === 'signup' ? hook.title : TITLES[mode]}>
       {mode === 'signup' ? (
         <div className="mb-4">
-          <p className="text-sm text-muted">{hook.text}</p>
-          <ul className="mt-3 grid grid-cols-1 gap-1.5 rounded-2xl bg-gold/10 p-3">
-            {PERKS.map((p) => (
-              <li key={p.text} className="flex items-start gap-2 text-xs font-semibold leading-snug">
-                <span className="text-base leading-none">{p.emoji}</span> {p.text}
-              </li>
-            ))}
-          </ul>
+          <div className="rounded-2xl border border-gold/40 bg-gold/10 p-3 text-center">
+            <p className="text-xs font-extrabold text-gold flex items-center justify-center gap-1.5">
+              <Gift size={16} /> {L(`+${SIGNUP_BONUS} KaziCoins offerts immédiatement`, `+${SIGNUP_BONUS} free KaziCoins immediately`)}
+            </p>
+            <p className="mt-1 text-[11px] text-ink/80 leading-snug">{hook.text}</p>
+          </div>
         </div>
       ) : (
         <p className="mb-4 text-sm text-muted">
           {mode === 'reset'
             ? L("Indique l'email de ton compte : nous t'envoyons un lien pour choisir un nouveau mot de passe.", "Enter your account email: we'll send you a link to choose a new password.")
-            : L('Content de te revoir, boss !', 'Good to see you again, boss!')}
+            : L('Content de te revoir, boss ! Connecte-toi pour retrouver ta boutique.', 'Good to see you again, boss! Log in to access your shop.')}
         </p>
       )}
+
+      {/* ─── Bouton Google 1 Clic (Star de conversion sur mobile) ─── */}
       {mode !== 'reset' && (
-        <>
-          <button type="button" onClick={() => void google()} disabled={busy} className="btn-ghost w-full gap-2 py-3">
-            <GoogleIcon /> {L('Continuer avec Google', 'Continue with Google')}
+        <div className="mb-4">
+          <button
+            type="button"
+            onClick={() => void google()}
+            disabled={busy}
+            className="w-full flex items-center justify-center gap-3 rounded-2xl bg-white py-3.5 px-4 text-sm font-extrabold text-slate-900 shadow-md transition hover:bg-slate-100 active:scale-[0.98] disabled:opacity-60"
+          >
+            <GoogleIcon />
+            <span>{L('Continuer avec Google (1 clic)', 'Continue with Google (1 click)')}</span>
           </button>
-          <p className="my-3 flex items-center gap-3 text-[11px] font-bold uppercase tracking-wide text-muted">
-            <span className="h-px flex-1 bg-line" /> {L('ou avec ton email', 'or with your email')} <span className="h-px flex-1 bg-line" />
+          <p className="mt-1.5 text-center text-[11px] text-muted">
+            {L('⚡ Le plus rapide sur smartphone · Aucun mot de passe', '⚡ Fastest on mobile · No password required')}
           </p>
-        </>
+
+          <div className="my-4 flex items-center gap-3 text-[11px] font-bold uppercase tracking-wider text-muted">
+            <span className="h-px flex-1 bg-line" /> {L('ou par email', 'or with email')} <span className="h-px flex-1 bg-line" />
+          </div>
+        </div>
       )}
+
       <form onSubmit={submit} className="space-y-3">
         {mode === 'signup' && (
           <div className="grid grid-cols-2 gap-3">
-            <label>
-              <span className="label">{L('Pseudo', 'Username')}</span>
-              <input value={username} onChange={(e) => setUsername(e.target.value)} className="input" maxLength={24} required autoComplete="nickname" />
+            <label className="block">
+              <span className="label">{L('Prénom ou Pseudo', 'First name or username')}</span>
+              <input
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="Ex: Sarah"
+                className="input text-sm"
+                maxLength={24}
+                required
+                autoComplete="nickname"
+              />
             </label>
-            <label>
+            <label className="block">
               <span className="label">{L('Ville', 'City')}</span>
-              <input value={city} onChange={(e) => setCity(e.target.value)} className="input" maxLength={40} placeholder="Kinshasa" />
+              <input
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                className="input text-sm"
+                maxLength={40}
+                placeholder="Ex: Kinshasa"
+              />
             </label>
           </div>
         )}
+
         <label className="block">
-          <span className="label">Email</span>
-          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="input" required autoComplete="email" />
+          <span className="label">{L('Adresse email', 'Email address')}</span>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="ton.email@gmail.com"
+            className="input text-sm"
+            required
+            autoComplete="email"
+          />
         </label>
+
         {mode !== 'reset' && (
-          <label className="block">
-            <span className="label">{L('Mot de passe', 'Password')}</span>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="input"
-              required
-              minLength={mode === 'signup' ? 8 : undefined}
-              autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-            />
-          </label>
+          <div>
+            <label className="block">
+              <span className="label">{L('Mot de passe', 'Password')}</span>
+              <div className="relative">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder={mode === 'signup' ? L('8 caractères minimum', '8 characters minimum') : '••••••••'}
+                  className="input pr-11 text-sm"
+                  required
+                  minLength={mode === 'signup' ? 8 : undefined}
+                  autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted hover:text-ink transition p-1"
+                  aria-label={showPassword ? 'Masquer' : 'Afficher'}
+                >
+                  {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                </button>
+              </div>
+            </label>
+
+            {mode === 'signin' && (
+              <div className="mt-1.5 text-right">
+                <button
+                  type="button"
+                  onClick={() => switchTo('reset')}
+                  className="text-xs font-semibold text-muted underline-offset-2 hover:text-gold hover:underline"
+                >
+                  {L('Mot de passe oublié ?', 'Forgot password?')}
+                </button>
+              </div>
+            )}
+          </div>
         )}
-        {mode === 'signin' && (
-          <button type="button" onClick={() => switchTo('reset')} className="text-xs font-bold text-muted underline-offset-2 hover:underline">
-            {L('Mot de passe oublié ?', 'Forgot password?')}
-          </button>
-        )}
+
         {mode === 'signup' && (
           <p className="text-[11px] leading-snug text-muted">
             {L('En créant un compte, tu acceptes les', 'By creating an account, you accept the')}{' '}
-            <a href={LEGAL_LINKS.terms} target="_blank" rel="noopener" className="font-bold text-gold">
-              {L("conditions d'utilisation et de vente", 'terms of use and sale')}
+            <a href={LEGAL_LINKS.terms} target="_blank" rel="noopener" className="font-bold text-gold underline">
+              {L("conditions d'utilisation", 'terms of use')}
             </a>{' '}
             {L('et la', 'and the')}{' '}
-            <a href={LEGAL_LINKS.privacy} target="_blank" rel="noopener" className="font-bold text-gold">
+            <a href={LEGAL_LINKS.privacy} target="_blank" rel="noopener" className="font-bold text-gold underline">
               {L('politique de confidentialité', 'privacy policy')}
             </a>
             .
           </p>
         )}
-        {message && <p className={`rounded-2xl p-3 text-sm ${message.error ? 'bg-coral/15 text-coral' : 'bg-emerald/15 text-emerald'}`}>{message.text}</p>}
-        <button type="submit" disabled={busy} className="btn-primary w-full py-3.5">
+
+        {message && (
+          <p className={`rounded-2xl p-3 text-xs font-semibold ${message.error ? 'bg-coral/15 text-coral' : 'bg-emerald/15 text-emerald'}`}>
+            {message.text}
+          </p>
+        )}
+
+        <button
+          type="submit"
+          disabled={busy}
+          className="btn-primary w-full py-3.5 text-sm font-extrabold shadow-md flex items-center justify-center gap-2"
+        >
           {busy && <Loader2 size={18} className="animate-spin" />}
           {mode === 'reset' ? (
-            L('Envoyer le lien', 'Send the link')
+            L('Envoyer le lien de réinitialisation', 'Send reset link')
           ) : mode === 'signup' ? (
             <>
               {L('Créer mon compte gratuit', 'Create my free account')} · +{SIGNUP_BONUS} <Gift size={16} />
@@ -182,10 +252,25 @@ export default function AuthSheet({ open, reason = 'default', onClose }: { open:
             TITLES[mode]
           )}
         </button>
+
+        {mode === 'signup' && (
+          <p className="flex items-center justify-center gap-1.5 pt-1 text-center text-[11px] text-muted">
+            <ShieldCheck size={14} className="text-emerald" />
+            <span>{L('100% gratuit · Aucune carte bancaire requise', '100% free · No credit card required')}</span>
+          </p>
+        )}
       </form>
-      <button onClick={() => switchTo(mode === 'signup' ? 'signin' : 'signup')} className="mt-4 w-full text-center text-sm font-bold text-gold">
-        {mode === 'signup' ? L("J'ai déjà un compte", 'I already have an account') : L('Créer un nouveau compte', 'Create a new account')}
-      </button>
+
+      <div className="mt-4 border-t border-line/50 pt-3 text-center">
+        <button
+          onClick={() => switchTo(mode === 'signup' ? 'signin' : 'signup')}
+          className="text-xs font-bold text-gold transition hover:underline"
+        >
+          {mode === 'signup'
+            ? L('Déjà un compte ? Se connecter', 'Already have an account? Log in')
+            : L('Nouveau sur KaziBoss ? Créer un compte gratuit', 'New to KaziBoss? Create free account')}
+        </button>
+      </div>
     </Sheet>
   );
 }
@@ -193,7 +278,7 @@ export default function AuthSheet({ open, reason = 'default', onClose }: { open:
 /** Logo « G » de Google (couleurs officielles). */
 function GoogleIcon() {
   return (
-    <svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true">
+    <svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true" className="shrink-0">
       <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
       <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
       <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z" />

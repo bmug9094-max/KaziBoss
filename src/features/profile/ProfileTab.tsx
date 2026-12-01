@@ -154,30 +154,39 @@ export default function ProfileTab() {
       </section>
 
       {/* Compte */}
-      <section className="card flex items-center gap-3 p-4">
-        {isCloud ? <Cloud size={20} className="shrink-0 text-emerald" /> : <CloudOff size={20} className="shrink-0 text-muted" />}
-        <div className="min-w-0 flex-1 text-sm">
-          {isCloud ? (
-            <>
-              <p className="font-bold">{L('Progression synchronisée', 'Progress synced')}</p>
-              <p className="truncate text-xs text-muted">{email}</p>
-            </>
-          ) : (
-            <>
-              <p className="font-bold">{L('Mode invité · démo locale', 'Guest mode · local demo')}</p>
-              <p className="text-xs text-muted">{isSupabaseConfigured ? L('Sauvegardé uniquement sur ce téléphone.', 'Saved on this phone only.') : L('Supabase non configuré : tout reste sur cet appareil.', 'Supabase is not configured: everything stays on this device.')}</p>
-            </>
-          )}
+      <section className="card flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-3">
+          {isCloud ? <Cloud size={22} className="shrink-0 text-emerald" /> : <CloudOff size={22} className="shrink-0 text-muted" />}
+          <div className="min-w-0 text-sm">
+            {isCloud ? (
+              <>
+                <p className="font-extrabold">{L('Progression synchronisée', 'Progress synced')}</p>
+                <p className="truncate text-xs text-muted">{email}</p>
+              </>
+            ) : (
+              <>
+                <p className="font-extrabold">{L('Mode invité · Démo locale', 'Guest mode · Local demo')}</p>
+                <p className="text-xs text-muted">
+                  {L('Crée ton compte pour sauvegarder tes KaziCoins et ton classement.', 'Create an account to keep your KaziCoins and ranking.')}
+                </p>
+              </>
+            )}
+          </div>
         </div>
         {isSupabaseConfigured &&
           (user ? (
-            <button onClick={() => void signOut()} className="btn-ghost px-3 py-2 text-xs" aria-label={L('Se déconnecter', 'Log out')}>
-              <LogOut size={14} />
+            <button onClick={() => void signOut()} className="btn-ghost self-end px-3 py-2 text-xs sm:self-auto" aria-label={L('Se déconnecter', 'Log out')}>
+              <LogOut size={14} /> {L('Déconnexion', 'Log out')}
             </button>
           ) : (
-            <button onClick={() => openAuth()} className="btn-primary px-3 py-2 text-xs">
-              {L('Créer un compte', 'Create an account')}
-            </button>
+            <div className="flex items-center gap-2 pt-1 sm:pt-0">
+              <button onClick={() => openAuth('default', 'signin')} className="btn-ghost flex-1 px-3 py-2 text-xs font-bold sm:flex-initial">
+                {L('Connexion', 'Log in')}
+              </button>
+              <button onClick={() => openAuth('default', 'signup')} className="btn-primary flex-1 px-3.5 py-2 text-xs font-extrabold sm:flex-initial shadow-sm">
+                {L('Créer un compte', 'Create account')}
+              </button>
+            </div>
           ))}
       </section>
 
