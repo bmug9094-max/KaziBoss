@@ -1,41 +1,67 @@
 /**
- * LANGUE DE L'APPLICATION (FR / EN)
- * ---------------------------------
- * La langue est lue une seule fois au démarrage : choix enregistré (localStorage
- * « kaziboss.lang »), sinon langue du téléphone (français par défaut).
- * Changer de langue recharge la page : chaque texte est donc un simple `L('fr', 'en')`,
- * utilisable partout, y compris dans les constantes de module.
+ * LANGUES DE L'APPLICATION (FR / SW / LN / EN)
+ * -------------------------------------------
+ * Langue principale obligatoire : FRANÇAIS (par défaut pour tous les nouveaux arrivants).
+ * Langues complémentaires pour nos clients cibles :
+ *  - Kiswahili (Afrique de l'Est, RDC Est : Bukavu, Goma, Lubumbashi - berceau de "Kazi")
+ *  - Lingála (Kinshasa, Congo Ouest, Brazzaville)
+ *  - English (Zone anglophone et international)
  */
-export type Lang = 'fr' | 'en';
+export type Lang = 'fr' | 'sw' | 'ln' | 'en';
+
+export interface LangOption {
+  id: Lang;
+  label: string;
+  code: string;
+  flag: string;
+  nativeName: string;
+}
+
+export const LANGUAGES: LangOption[] = [
+  { id: 'fr', label: 'Français', code: 'FR', flag: '🇫🇷', nativeName: 'Français (Principal)' },
+  { id: 'sw', label: 'Kiswahili', code: 'SW', flag: '🇹🇿', nativeName: 'Kiswahili' },
+  { id: 'ln', label: 'Lingála', code: 'LN', flag: '🇨🇩', nativeName: 'Lingála' },
+  { id: 'en', label: 'English', code: 'EN', flag: '🇬🇧', nativeName: 'English' },
+];
 
 const KEY = 'kaziboss.lang';
 
+/**
+ * Détection de langue :
+ * Le Français est TOUJOURS la langue principale par défaut.
+ * Le choix de l'utilisateur n'est pris en compte que s'il a explicitement choisi une autre langue.
+ */
 function detect(): Lang {
   try {
     const saved = localStorage.getItem(KEY);
-    if (saved === '"fr"' || saved === '"en"') return JSON.parse(saved) as Lang;
-    // Joueur déjà installé avant l'arrivée de l'anglais : on ne change pas sa langue.
-    if (localStorage.getItem('kaziboss.profile')) return 'fr';
+    if (saved) {
+      const parsed = JSON.parse(saved) as Lang;
+      if (['fr', 'sw', 'ln', 'en'].includes(parsed)) return parsed;
+    }
   } catch {
     /* stockage indisponible */
   }
-  // Robots d'indexation (Googlebot rend la page avec un navigateur anglais) : version française,
-  // cohérente avec les métadonnées de index.html.
-  if (typeof navigator !== 'undefined' && /bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) return 'fr';
-  const nav = typeof navigator !== 'undefined' ? (navigator.languages?.[0] ?? navigator.language ?? '') : '';
-  return nav.toLowerCase().startsWith('fr') ? 'fr' : nav ? 'en' : 'fr';
+  // Par défaut absolu : Français comme langue principale
+  return 'fr';
 }
 
 export const LANG: Lang = detect();
+export const isFR = LANG === 'fr';
+export const isSW = LANG === 'sw';
+export const isLN = LANG === 'ln';
 export const isEN = LANG === 'en';
 
-/** Texte selon la langue active. */
-export function L<T>(fr: T, en: T): T {
-  return isEN ? en : fr;
+/** Texte selon la langue active (Français par défaut si traduction manquante). */
+export function L<T>(fr: T, en?: T, sw?: T, ln?: T): T {
+  if (LANG === 'sw' && sw !== undefined) return sw;
+  if (LANG === 'ln' && ln !== undefined) return ln;
+  if (LANG === 'en' && en !== undefined) return en;
+  return fr;
 }
 
 /** Locale pour les nombres et les dates. */
-export const LOCALE = L('fr-FR', 'en-US');
+export const LOCALE =
+  LANG === 'en' ? 'en-US' : LANG === 'sw' ? 'sw-TZ' : LANG === 'ln' ? 'fr-CD' : 'fr-FR';
 
 export function setLang(lang: Lang): void {
   if (lang === LANG) return;
@@ -47,11 +73,13 @@ export function setLang(lang: Lang): void {
   window.location.reload();
 }
 
-/** Montant en dollars : « 12 $ » en français, « $12 » en anglais (signe devant). */
+/** Montant en dollars : « 12 $ » en français/swahili/lingala, « $12 » en anglais (signe devant). */
 export function usd(n: number | string): string {
-  if (!isEN) return `${n} $`;
-  const s = String(n);
-  return s.startsWith('-') || s.startsWith('−') ? `-$${s.slice(1)}` : `$${s}`;
+  if (LANG === 'en') {
+    const s = String(n);
+    return s.startsWith('-') || s.startsWith('−') ? `-$${s.slice(1)}` : `$${s}`;
+  }
+  return `${n} $`;
 }
 
 if (typeof document !== 'undefined') document.documentElement.lang = LANG;

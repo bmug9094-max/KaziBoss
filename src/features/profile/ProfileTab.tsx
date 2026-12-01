@@ -30,7 +30,7 @@ import { usePlayer } from '../../state/PlayerContext';
 import BuyerSheet, { type BuyerInfo } from './BuyerSheet';
 import InviteCard from './InviteCard';
 import Leaderboard from './Leaderboard';
-import { L, LANG, LOCALE, setLang } from '../../i18n';
+import { L, LANG, LANGUAGES, LOCALE, setLang } from '../../i18n';
 
 export default function ProfileTab() {
   const {
@@ -322,19 +322,25 @@ export default function ProfileTab() {
         <button onClick={() => openFeedback({ context: { screen: 'settings' } })} className="btn-ghost w-full justify-start border-gold/50 text-gold">
           <MessageCircleHeart size={16} /> {L('Donner mon avis · signaler un problème', 'Give feedback · report a problem')}
         </button>
-        <div className="flex items-center justify-between gap-3 rounded-2xl bg-surface-2/50 px-4 py-2.5">
+        <div className="flex flex-col gap-2.5 rounded-2xl bg-surface-2/50 p-3.5">
           <span className="flex items-center gap-2 text-sm font-bold">
-            <Languages size={16} /> {L('Langue', 'Language')}
+            <Languages size={16} /> {L('Langue de l’application', 'App language', 'Lugha ya programu', 'Lokóta ya appli')}
           </span>
-          <div className="flex rounded-xl bg-surface-2 p-0.5 text-xs font-bold" role="group" aria-label={L('Langue', 'Language')}>
-            {(['fr', 'en'] as const).map((lang) => (
+          <div className="grid grid-cols-2 gap-2 text-xs font-bold" role="group" aria-label={L('Langue', 'Language', 'Lugha', 'Lokóta')}>
+            {LANGUAGES.map((l) => (
               <button
-                key={lang}
-                onClick={() => setLang(lang)}
-                aria-pressed={LANG === lang}
-                className={`rounded-lg px-3 py-1 ${LANG === lang ? 'bg-gold text-slate-900' : 'text-muted'}`}
+                key={l.id}
+                onClick={() => setLang(l.id)}
+                aria-pressed={LANG === l.id}
+                className={`flex items-center justify-between rounded-xl px-3 py-2.5 transition ${
+                  LANG === l.id ? 'bg-gold font-extrabold text-slate-900 shadow-sm' : 'bg-surface-2 text-muted hover:text-ink'
+                }`}
               >
-                {lang === 'fr' ? 'Français' : 'English'}
+                <span className="flex items-center gap-2">
+                  <span className="text-base">{l.flag}</span>
+                  <span>{l.label}</span>
+                </span>
+                {LANG === l.id && <span className="text-[10px] font-black">✓</span>}
               </button>
             ))}
           </div>

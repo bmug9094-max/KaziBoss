@@ -10,9 +10,9 @@ import { L } from '../../i18n';
 type Mode = 'signup' | 'signin' | 'reset';
 
 const TITLES: Record<Mode, string> = {
-  signup: L('Créer mon compte gratuit', 'Create my free account'),
-  signin: L('Me connecter', 'Log in'),
-  reset: L('Mot de passe oublié', 'Forgot password'),
+  signup: L('Créer mon compte gratuit', 'Create my free account', 'Fungua akaunti ya bure', 'Fongola kónti ya ofele'),
+  signin: L('Me connecter', 'Log in', 'Kuingia', 'Kokɔta'),
+  reset: L('Mot de passe oublié', 'Forgot password', 'Umesahau nenosiri', 'Obosani mot de passe'),
 };
 
 /** Accroche adaptée au moment où l'inscription est proposée. */
@@ -123,14 +123,23 @@ export default function AuthSheet({
             className="w-full flex items-center justify-center gap-3 rounded-2xl bg-white py-3.5 px-4 text-sm font-extrabold text-slate-900 shadow-md transition hover:bg-slate-100 active:scale-[0.98] disabled:opacity-60"
           >
             <GoogleIcon />
-            <span>{L('Continuer avec Google (1 clic)', 'Continue with Google (1 click)')}</span>
+            <span>
+              {L('Continuer avec Google (1 clic)', 'Continue with Google (1 click)', 'Endelea na Google (bofya 1)', 'Koba na Google (kofina 1)')}
+            </span>
           </button>
           <p className="mt-1.5 text-center text-[11px] text-muted">
-            {L('⚡ Le plus rapide sur smartphone · Aucun mot de passe', '⚡ Fastest on mobile · No password required')}
+            {L(
+              '⚡ Le plus rapide sur smartphone · Aucun mot de passe',
+              '⚡ Fastest on mobile · No password required',
+              '⚡ Haraka zaidi kwenye simu · Bila nenosiri',
+              '⚡ Ya noki mingi na telefone · Kozanga mot de passe',
+            )}
           </p>
 
           <div className="my-4 flex items-center gap-3 text-[11px] font-bold uppercase tracking-wider text-muted">
-            <span className="h-px flex-1 bg-line" /> {L('ou par email', 'or with email')} <span className="h-px flex-1 bg-line" />
+            <span className="h-px flex-1 bg-line" />{' '}
+            {L('ou par email', 'or with email', 'au kwa barua pepe', 'to na email')}{' '}
+            <span className="h-px flex-1 bg-line" />
           </div>
         </div>
       )}
@@ -139,7 +148,9 @@ export default function AuthSheet({
         {mode === 'signup' && (
           <div className="grid grid-cols-2 gap-3">
             <label className="block">
-              <span className="label">{L('Prénom ou Pseudo', 'First name or username')}</span>
+              <span className="label">
+                {L('Prénom ou Pseudo', 'First name or username', 'Jina au jina la utani', 'Kombo to kombo ya lisano')}
+              </span>
               <input
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
@@ -151,7 +162,7 @@ export default function AuthSheet({
               />
             </label>
             <label className="block">
-              <span className="label">{L('Ville', 'City')}</span>
+              <span className="label">{L('Ville', 'City', 'Mji', 'Engumba')}</span>
               <input
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
@@ -164,7 +175,7 @@ export default function AuthSheet({
         )}
 
         <label className="block">
-          <span className="label">{L('Adresse email', 'Email address')}</span>
+          <span className="label">{L('Adresse email', 'Email address', 'Barua pepe', 'Email')}</span>
           <input
             type="email"
             value={email}
@@ -179,13 +190,17 @@ export default function AuthSheet({
         {mode !== 'reset' && (
           <div>
             <label className="block">
-              <span className="label">{L('Mot de passe', 'Password')}</span>
+              <span className="label">{L('Mot de passe', 'Password', 'Nenosiri', 'Mot de passe')}</span>
               <div className="relative">
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder={mode === 'signup' ? L('8 caractères minimum', '8 characters minimum') : '••••••••'}
+                  placeholder={
+                    mode === 'signup'
+                      ? L('8 caractères minimum', '8 characters minimum', 'Herufi 8 au zaidi', 'Bilembo 8 na likolo')
+                      : '••••••••'
+                  }
                   className="input pr-11 text-sm"
                   required
                   minLength={mode === 'signup' ? 8 : undefined}
@@ -209,7 +224,7 @@ export default function AuthSheet({
                   onClick={() => switchTo('reset')}
                   className="text-xs font-semibold text-muted underline-offset-2 hover:text-gold hover:underline"
                 >
-                  {L('Mot de passe oublié ?', 'Forgot password?')}
+                  {L('Mot de passe oublié ?', 'Forgot password?', 'Umesahau nenosiri?', 'Obosani mot de passe?')}
                 </button>
               </div>
             )}
@@ -243,10 +258,10 @@ export default function AuthSheet({
         >
           {busy && <Loader2 size={18} className="animate-spin" />}
           {mode === 'reset' ? (
-            L('Envoyer le lien de réinitialisation', 'Send reset link')
+            L('Envoyer le lien de réinitialisation', 'Send reset link', 'Tuma kiungo cha nenosiri', 'Tinda nsinga ya mot de passe')
           ) : mode === 'signup' ? (
             <>
-              {L('Créer mon compte gratuit', 'Create my free account')} · +{SIGNUP_BONUS} <Gift size={16} />
+              {L('Créer mon compte gratuit', 'Create my free account', 'Fungua akaunti ya bure', 'Fongola kónti ya ofele')} · +{SIGNUP_BONUS} <Gift size={16} />
             </>
           ) : (
             TITLES[mode]
@@ -256,7 +271,14 @@ export default function AuthSheet({
         {mode === 'signup' && (
           <p className="flex items-center justify-center gap-1.5 pt-1 text-center text-[11px] text-muted">
             <ShieldCheck size={14} className="text-emerald" />
-            <span>{L('100% gratuit · Aucune carte bancaire requise', '100% free · No credit card required')}</span>
+            <span>
+              {L(
+                '100% gratuit · Aucune carte bancaire requise',
+                '100% free · No credit card required',
+                'Bure 100% · Hakuna kadi inayohitajika',
+                'Ofele 100% · Kozanga karte ya mbongo',
+              )}
+            </span>
           </p>
         )}
       </form>
@@ -267,8 +289,8 @@ export default function AuthSheet({
           className="text-xs font-bold text-gold transition hover:underline"
         >
           {mode === 'signup'
-            ? L('Déjà un compte ? Se connecter', 'Already have an account? Log in')
-            : L('Nouveau sur KaziBoss ? Créer un compte gratuit', 'New to KaziBoss? Create free account')}
+            ? L('Déjà un compte ? Se connecter', 'Already have an account? Log in', 'Tayari unayo akaunti? Ingia', 'Osilá kozala na kónti? Kokɔta')
+            : L('Nouveau sur KaziBoss ? Créer un compte gratuit', 'New to KaziBoss? Create free account', 'Mgeni KaziBoss? Fungua akaunti ya bure', 'Moyei ya sika na KaziBoss? Fongola kónti ya ofele')}
         </button>
       </div>
     </Sheet>

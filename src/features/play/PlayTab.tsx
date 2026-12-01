@@ -182,14 +182,21 @@ export default function PlayTab() {
               <Cloud size={18} className="mt-0.5 shrink-0 text-gold" />
               <div>
                 <b className="block text-sm text-ink">
-                  {L('Sauvegarde ta progression', 'Save your progress')} · +{SIGNUP_BONUS} KaziCoins 🎁
+                  {L('Sauvegarde ta progression', 'Save your progress', 'Hifadhi maendeleo yako', 'Bomba bokoli na yo')} · +{SIGNUP_BONUS} KaziCoins 🎁
                 </b>
                 <span className="text-ink/80 text-[11px]">
-                  {L('Crée ton compte gratuit en 1 clic pour retrouver tes scores sur tous tes appareils.', 'Create your free account in 1 click to access your score on all devices.')}
+                  {L(
+                    'Crée ton compte gratuit en 1 clic pour retrouver tes scores sur tous tes appareils.',
+                    'Create your free account in 1 click to access your score on all devices.',
+                    'Fungua akaunti ya bure kwa mbofyo 1.',
+                    'Fongola kónti ya ofele na kofina 1.',
+                  )}
                 </span>
               </div>
             </div>
-            <span className="btn-primary py-1.5 px-3 text-xs shrink-0 font-extrabold">{L("S'inscrire", 'Sign up')}</span>
+            <span className="btn-primary py-1.5 px-3 text-xs shrink-0 font-extrabold">
+              {L("S'inscrire", 'Sign up', 'Kujisajili', 'Komikoma')}
+            </span>
           </button>
         )}
       </div>
@@ -222,14 +229,15 @@ export default function PlayTab() {
           <div className="min-w-0 flex items-center gap-2">
             <Gift size={16} className="text-gold shrink-0" />
             <p className="truncate text-[11px] font-semibold text-ink/90">
-              <b className="text-gold">+{SIGNUP_BONUS} KaziCoins</b> {L('à la création de ton compte', 'on account creation')}
+              <b className="text-gold">+{SIGNUP_BONUS} KaziCoins</b>{' '}
+              {L('à la création de ton compte', 'on account creation', 'unapofungua akaunti', 'ntango ofongoli kónti')}
             </p>
           </div>
           <button
             onClick={() => openAuth('save', 'signup')}
             className="btn-primary rounded-xl px-2.5 py-1 text-[11px] font-extrabold shrink-0 shadow-sm"
           >
-            {L("M'inscrire", 'Sign up')}
+            {L("M'inscrire", 'Sign up', 'Kujisajili', 'Komikoma')}
           </button>
         </div>
       )}
