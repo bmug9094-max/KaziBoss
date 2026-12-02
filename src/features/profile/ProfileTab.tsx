@@ -19,13 +19,15 @@ import {
   Trophy,
   Languages,
   MessageCircleHeart,
+  GraduationCap,
+  Wrench,
 } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { LEGAL_LINKS } from '../../config/legal';
 import { COIN_ITEMS, PREMIUM_PACKS, buildCheckoutUrl, type PremiumPack } from '../../config/shop';
 import { BADGES, displayStreak, levelInfo } from '../../lib/progress';
 import { isSupabaseConfigured } from '../../lib/supabase';
-import { openAuth, openFeedback } from '../../lib/ui';
+import { goTo, openAuth, openFeedback } from '../../lib/ui';
 import { usePlayer } from '../../state/PlayerContext';
 import BuyerSheet, { type BuyerInfo } from './BuyerSheet';
 import InviteCard from './InviteCard';
@@ -205,6 +207,37 @@ export default function ProfileTab() {
               </div>
             );
           })}
+        </div>
+      </section>
+
+      {/* Bonus : Outils de calcul & Cours express */}
+      <section className="card p-4 space-y-3">
+        <div>
+          <h2 className="font-extrabold text-sm">{L('Bonus : Outils & Cours Pratiques', 'Bonus: Practical Tools & Lessons')}</h2>
+          <p className="text-xs text-muted">{L('Pour aller plus loin et gérer ta vraie boutique.', 'To go further and manage your real shop.')}</p>
+        </div>
+        <div className="grid grid-cols-2 gap-2.5">
+          <button
+            onClick={() => goTo('tools')}
+            className="flex flex-col items-start gap-1 rounded-2xl border border-line bg-surface-2/50 p-3 text-left transition hover:border-gold/60 active:scale-[0.98]"
+          >
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gold/15 text-gold">
+              <Wrench size={16} />
+            </div>
+            <p className="text-xs font-black text-ink">{L('Calculateur & Caisse', 'Calculators & Cash')}</p>
+            <p className="text-[10px] text-muted">{L('Prix de vente, marges, change', 'Pricing, margins, exchange')}</p>
+          </button>
+
+          <button
+            onClick={() => goTo('learn')}
+            className="flex flex-col items-start gap-1 rounded-2xl border border-line bg-surface-2/50 p-3 text-left transition hover:border-emerald/60 active:scale-[0.98]"
+          >
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald/15 text-emerald">
+              <GraduationCap size={16} />
+            </div>
+            <p className="text-xs font-black text-ink">{L('Cours Express', 'Quick Lessons')}</p>
+            <p className="text-[10px] text-muted">{L('12 fiches synthèses & quiz', '12 field guides & quizzes')}</p>
+          </button>
         </div>
       </section>
 

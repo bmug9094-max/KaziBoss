@@ -1,10 +1,11 @@
 import { motion } from 'framer-motion';
-import { Crown, GraduationCap, HeartPulse, RotateCcw, Share2, Skull, TrendingDown } from 'lucide-react';
-import { PREMIUM_PACKS, SHARE_DAILY_BONUS } from '../../config/shop';
+import { Cloud, Crown, HeartPulse, RotateCcw, Share2, Skull, Sparkles, TrendingDown } from 'lucide-react';
+import { PREMIUM_PACKS, SHARE_DAILY_BONUS, SIGNUP_BONUS } from '../../config/shop';
 import { FAILURE_ANALYSIS, GAUGE_META, SECOND_CHANCE_COST, computeScore, costliestDecisions, type RunState } from '../../lib/game';
 import { useState } from 'react';
 import { npsDue } from '../../lib/feedback';
-import { goTo } from '../../lib/ui';
+import { goTo, openAuth } from '../../lib/ui';
+import { usePlayer } from '../../state/PlayerContext';
 import NpsCard from '../feedback/NpsCard';
 import type { PackId } from '../../types';
 import { L, usd } from '../../i18n';
@@ -43,6 +44,7 @@ function PackOffer({ id, title, text, strong }: { id: PackId; title: string; tex
 }
 
 export default function EndScreen({ run, runsPlayed, unlimitedLives, hasAgri, coins, onReplay, onSecondChance, onShare, shareBonusAvailable }: Props) {
+  const { user } = usePlayer();
   const score = computeScore(run);
   const victory = run.status === 'victory';
   // Décidé une seule fois : la carte ne doit pas disparaître pendant que le joueur répond.
@@ -62,18 +64,44 @@ export default function EndScreen({ run, runsPlayed, unlimitedLives, hasAgri, co
           </div>
           <div className="grid grid-cols-3 gap-2 px-5 pb-5">
             <Stat label="Score" value={score} />
-            <Stat label={L('Trésorerie', 'Cash')} value={usd(Math.round(run.gauges.cash))} />
+            <Stat label={L('Caisse finale', 'Final Cash')} value={usd(Math.round(run.gauges.cash))} />
             <Stat label={L('XP gagnée', 'XP earned')} value={run.xpEarned} />
           </div>
           <p className="px-5 pb-5 text-sm text-ink/80">
             {L('Bonus de fin de mois :', 'End-of-month bonus:')} <b className="text-gold">+100 XP · +50 KaziCoins</b>
           </p>
         </div>
+
+        {!user && (
+          <button
+            onClick={() => openAuth('save', 'signup')}
+            className="flex items-center justify-between gap-3 rounded-2xl border border-gold/40 bg-gold/10 p-3.5 text-left text-xs transition hover:bg-gold/15"
+          >
+            <div className="flex items-start gap-2.5">
+              <Cloud size={18} className="mt-0.5 shrink-0 text-gold" />
+              <div>
+                <b className="block text-sm text-ink">
+                  {L('Sauvegarder ta victoire', 'Save your victory')} · +{SIGNUP_BONUS} KaziCoins 🎁
+                </b>
+                <span className="text-ink/80 text-[11px]">
+                  {L(
+                    'Crée ton compte gratuit pour conserver tes scores et tes trophées.',
+                    'Create your free account to keep your scores and trophies.',
+                  )}
+                </span>
+              </div>
+            </div>
+            <span className="btn-primary py-1.5 px-3 text-xs shrink-0 font-extrabold">
+              {L("S'inscrire", 'Sign up')}
+            </span>
+          </button>
+        )}
+
         <button onClick={() => onShare(score)} className="btn-emerald">
           <Share2 size={18} /> {L('Défier mes amis', 'Challenge my friends')}{shareBonusAvailable ? ` · +${SHARE_DAILY_BONUS} KaziCoins` : ''}
         </button>
         <button onClick={onReplay} className="btn-primary">
-          <RotateCcw size={18} /> {L('Nouveau mois', 'New month')}
+          <RotateCcw size={18} /> {L('Nouveau mois (Rejouer)', 'New month (Replay)')}
         </button>
         {nps}
         {!hasAgri && (
@@ -152,12 +180,36 @@ export default function EndScreen({ run, runsPlayed, unlimitedLives, hasAgri, co
           text={L('Secondes chances gratuites et illimitées, à vie. Paiement unique.', 'Free, unlimited second chances for life. One-time payment.')}
         />
       )}
-      <button onClick={onReplay} className="btn-primary">
+      {!user && (
+        <button
+          onClick={() => openAuth('save', 'signup')}
+          className="flex items-center justify-between gap-3 rounded-2xl border border-gold/40 bg-gold/10 p-3.5 text-left text-xs transition hover:bg-gold/15"
+        >
+          <div className="flex items-start gap-2.5">
+            <Cloud size={18} className="mt-0.5 shrink-0 text-gold" />
+            <div>
+              <b className="block text-sm text-ink">
+                {L('Sauvegarder ton score', 'Save your score')} · +{SIGNUP_BONUS} KaziCoins 🎁
+              </b>
+              <span className="text-ink/80 text-[11px]">
+                {L(
+                  'Crée ton compte gratuit pour conserver tes scores et tenter de battre ton record.',
+                  'Create your free account to keep your scores and try to beat your record.',
+                )}
+              </span>
+            </div>
+          </div>
+          <span className="btn-primary py-1.5 px-3 text-xs shrink-0 font-extrabold">
+            {L("M'inscrire", 'Sign up')}
+          </span>
+        </button>
+      )}
+      <button onClick={onReplay} className="btn-primary py-4 text-base font-black shadow-md">
         <RotateCcw size={18} /> {L('Rejouer un nouveau mois', 'Play a new month')}
       </button>
       {nps}
       <p className="flex items-center justify-center gap-2 text-center text-xs text-muted">
-        <GraduationCap size={14} /> {L("Révise le module correspondant dans l'onglet Apprendre.", 'Review the matching module in the Learn tab.')}
+        <Sparkles size={14} className="text-gold" /> {L('Rejoue avec une autre stratégie pour battre ton record !', 'Play again with another strategy to beat your record!')}
       </p>
     </motion.div>
   );

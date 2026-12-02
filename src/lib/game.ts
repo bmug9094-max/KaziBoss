@@ -184,10 +184,10 @@ export function computeScore(run: RunState): number {
 
 // ───────────── Analyse pédagogique de la faillite ─────────────
 export const GAUGE_META: Record<Gauge, { label: string; color: string }> = {
-  cash: { label: L('Trésorerie', 'Cash'), color: '#F59E0B' },
-  stock: { label: 'Stock', color: '#38BDF8' },
-  reputation: { label: L('Réputation', 'Reputation'), color: '#10B981' },
-  energy: { label: L('Énergie', 'Energy'), color: '#EF4444' },
+  cash: { label: L('Caisse', 'Cash', 'Kasha', 'Kiti'), color: '#F59E0B' },
+  stock: { label: L('Stock', 'Stock', 'Bidhaa', 'Biloko'), color: '#38BDF8' },
+  reputation: { label: L('Clients', 'Clients', 'Wateja', 'Bakiliya'), color: '#10B981' },
+  energy: { label: L('Énergie', 'Energy', 'Nguvu', 'Makasi'), color: '#EF4444' },
 };
 
 const FAILURE_ANALYSIS_EN: Record<Gauge, { title: string; cause: string; fix: string }> = {

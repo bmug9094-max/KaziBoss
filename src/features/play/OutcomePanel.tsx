@@ -81,8 +81,12 @@ export default function OutcomePanel({ run, onContinue }: { run: RunState; onCon
         />
       </motion.div>
 
-      <button onClick={onContinue} className={failing ? 'btn bg-coral text-white' : 'btn-primary'}>
-        {failing ? L('Voir le bilan', 'See the review') : run.day >= MAX_DAYS ? L('Terminer le mois', 'Finish the month') : `${L('Jour', 'Day')} ${run.day + 1}`} <ArrowRight size={18} />
+      <button onClick={onContinue} className={`py-4 text-base font-black shadow-md ${failing ? 'btn bg-coral text-white' : 'btn-primary'}`}>
+        {failing
+          ? L('Voir pourquoi la boutique a fermé', 'See why the shop closed', 'Ona kwa nini duka lilifungwa', 'Tala ntina magazi ekufi')
+          : run.day >= MAX_DAYS
+            ? L('Terminer le mois & voir mon score', 'Finish month & see score', 'Maliza mwezi & ona alama', 'Silisa sanza & tala kura na yo')
+            : `${L('Question suivante · Jour', 'Next question · Day', 'Swali linalofuata · Siku', 'Motuna elandi · Mokolo')} ${run.day + 1}`} <ArrowRight size={18} />
       </button>
     </motion.div>
   );

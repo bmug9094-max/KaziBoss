@@ -152,8 +152,8 @@ export default function ScenarioSwipe({
               <h3 className="text-xl font-extrabold leading-tight short:text-lg">{card.title}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-ink/85 short:mt-1 short:text-sm short:leading-snug">{card.text}</p>
             </div>
-            <p className="flex items-center justify-center gap-2 pt-3 text-[11px] font-semibold text-muted short:hidden">
-              <ArrowLeft size={12} /> {L('Glisse la carte ou touche un choix', 'Swipe the card or tap a choice')} <ArrowRight size={12} />
+            <p className="flex items-center justify-center gap-2 pt-3 text-[11px] font-bold text-muted short:hidden">
+              <ArrowLeft size={12} /> {L('Glisse la carte ou touche un choix ci-dessous', 'Swipe the card or tap a choice below', 'Telezesha au bofya chaguo hapa chini', 'Pusola to fina pondu na nse')} <ArrowRight size={12} />
             </p>
           </div>
         </motion.div>

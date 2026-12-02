@@ -1,11 +1,12 @@
 import { motion } from 'framer-motion';
-import { ArrowLeftRight, BookOpen, Calculator, type LucideIcon } from 'lucide-react';
+import { ArrowLeft, ArrowLeftRight, BookOpen, Calculator, type LucideIcon } from 'lucide-react';
 import { useState } from 'react';
 import type { ToolId } from '../../types';
 import CashJournal from './CashJournal';
 import ExchangeSimulator from './ExchangeSimulator';
 import PriceCalculator from './PriceCalculator';
 import { L } from '../../i18n';
+import { goTo } from '../../lib/ui';
 
 const TOOLS: { id: ToolId; label: string; icon: LucideIcon }[] = [
   { id: 'pricing', label: L('Prix & Marge', 'Price & Margin'), icon: Calculator },
@@ -17,6 +18,12 @@ export default function ToolsTab() {
   const [tool, setTool] = useState<ToolId>('pricing');
   return (
     <div className="flex flex-col gap-4">
+      <button
+        onClick={() => goTo('play')}
+        className="inline-flex items-center gap-1.5 self-start text-xs font-bold text-gold hover:underline"
+      >
+        <ArrowLeft size={14} /> {L('← Revenir au jeu principal', '← Back to main game', '← Rudi kwenye mchezo', '← Zonga na lisano')}
+      </button>
       <div>
         <h1 className="text-2xl font-extrabold">{L('Outils du patron', 'Boss tools')}</h1>
         <p className="text-sm text-muted">{L('Gratuits, utilisables hors-ligne, pour ta vraie boutique.', 'Free, usable offline, for your real shop.')}</p>

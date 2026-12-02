@@ -1,14 +1,12 @@
 import { motion } from 'framer-motion';
-import { Gamepad2, GraduationCap, User, Wrench, type LucideIcon } from 'lucide-react';
+import { Gamepad2, User, type LucideIcon } from 'lucide-react';
 import { L } from '../i18n';
 
 export type TabId = 'play' | 'learn' | 'tools' | 'profile';
 
-const ITEMS: { id: TabId; label: string; icon: LucideIcon }[] = [
-  { id: 'play', label: L('Jouer', 'Play', 'Kucheza', 'Kosakana'), icon: Gamepad2 },
-  { id: 'learn', label: L('Apprendre', 'Learn', 'Masomo', 'Mateya'), icon: GraduationCap },
-  { id: 'tools', label: L('Outils', 'Tools', 'Vifaa', 'Bisaleli'), icon: Wrench },
-  { id: 'profile', label: L('Compte', 'Account', 'Akaunti', 'Kónti'), icon: User },
+const ITEMS: { id: 'play' | 'profile'; label: string; icon: LucideIcon }[] = [
+  { id: 'play', label: L('Le Jeu', 'The Game', 'Mchezo', 'Lisano'), icon: Gamepad2 },
+  { id: 'profile', label: L('Mon Compte', 'My Account', 'Akaunti Yangu', 'Kónti na Ngai'), icon: User },
 ];
 
 export default function BottomNav({ active, onChange }: { active: TabId; onChange: (t: TabId) => void }) {

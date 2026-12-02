@@ -63,9 +63,14 @@ export default function GaugeBar({ gauges, preview, delta }: { gauges: Gauges; p
                 )}
               </AnimatePresence>
             </div>
-            <span className={`text-[11px] font-bold ${danger ? 'text-coral' : 'text-muted'}`}>
-              {k === 'cash' ? usd(Math.round(value)) : GAUGE_META[k].label}
-            </span>
+            <div className="flex flex-col items-center leading-tight">
+              <span className={`text-xs font-black ${danger ? 'text-coral' : 'text-ink'}`}>
+                {k === 'cash' ? usd(Math.round(value)) : k === 'reputation' || k === 'energy' ? `${Math.round(value)}%` : Math.round(value)}
+              </span>
+              <span className={`text-[10px] font-bold uppercase tracking-tight ${danger ? 'text-coral/80' : 'text-muted'}`}>
+                {GAUGE_META[k].label}
+              </span>
+            </div>
           </div>
         );
       })}

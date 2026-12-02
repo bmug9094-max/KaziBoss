@@ -1,16 +1,18 @@
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
-  BookOpen,
-  Calculator,
-  Gamepad2,
+  CheckCircle2,
   Gift,
+  Lightbulb,
   Play,
+  RotateCcw,
   ShieldCheck,
   Sparkles,
-  Users,
+  Wallet,
   WifiOff,
+  XCircle,
 } from 'lucide-react';
+import { useState } from 'react';
 import { L } from '../../i18n';
 import { SIGNUP_BONUS } from '../../config/shop';
 
@@ -21,243 +23,283 @@ interface WelcomeHeroProps {
 }
 
 export default function WelcomeHero({ onSignup, onLogin, onStartDemo }: WelcomeHeroProps) {
+  const [demoChoice, setDemoChoice] = useState<'a' | 'b' | null>(null);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.25 }}
-      className="flex flex-col gap-5 pb-6"
+      transition={{ duration: 0.22 }}
+      className="flex flex-col gap-4 pb-6"
     >
-      {/* ─── Hero Card Principal ─── */}
-      <section className="card overflow-hidden border-gold/30 bg-gradient-to-b from-surface via-surface to-surface-2/40 shadow-xl">
-        <div className="relative p-6 pt-7 text-center">
+      {/* ─── Hero Principal : Le Défi KaziBoss ─── */}
+      <section className="card overflow-hidden border-gold/40 bg-gradient-to-b from-surface via-surface to-surface-2/40 shadow-xl">
+        <div className="p-5 pt-6 text-center">
           {/* Badge haut de page */}
           <div className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-bold text-gold">
             <Sparkles size={13} className="fill-gold" />
             <span>
               {L(
-                "L'application n°1 de gestion commerciale en Afrique",
-                '#1 business management app in Africa',
-                'Programu namba 1 ya biashara Afrika',
-                'Appli ya liboso ya mombongo na Afrika',
+                'Le Jeu de Décisions Commerciales',
+                'The Business Decision Game',
+                'Mchezo wa Maamuzi ya Biashara',
+                'Lisano ya Mikano ya Mombongo',
               )}
             </span>
           </div>
 
-          {/* Titre percutant */}
-          <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-            {L('Deviens le patron', 'Become the', 'Kuwa bosi wa', 'Kóma mokonzi ya')}{' '}
-            <span className="text-gold">{L('rentable', 'profitable', 'faida', 'matabisi')}</span>{' '}
-            {L('de ton commerce', 'boss of your business', 'biashara yako', 'mombongo na yo')}
+          {/* Titre percutant & direct */}
+          <h1 className="mt-3 text-2xl font-black leading-tight tracking-tight sm:text-3xl">
+            {L('Sauras-tu faire tourner ta boutique', 'Can you run your shop for', 'Je, utaweza kuendesha duka lako', 'Okokoka kotambwisa magazi na yo')}{' '}
+            <span className="text-gold">30 {L('jours', 'days', 'siku', 'mikolo')}</span>{' '}
+            {L('sans faillite ?', 'without going broke?', 'bila kufilisika?', 'kozanga kokwisa yango?')}
           </h1>
 
-          {/* Sous-titre rassurant */}
-          <p className="mt-3 text-sm leading-relaxed text-ink/80 sm:text-[15px]">
+          {/* Le Pitch en 1 phrase claire */}
+          <p className="mt-2.5 text-sm leading-relaxed text-ink/85">
             {L(
-              'Apprends à gérer ta caisse, fixer tes prix et multiplier tes bénéfices avec un jeu de simulation réaliste et des outils de terrain. Gratuit et sans risquer ton vrai argent.',
-              'Learn to manage your cash, set proper prices, and grow your profits with a realistic simulation game and real field tools. Free and without risking your own money.',
-              'Jifunze kusimamia pesa, kupanga bei nzuri na kuzidisha faida kupitia mchezo halisi na vifaa vya kazi. Bure kabisa bila kupoteza pesa yako.',
-              'Yekola kobomba mbongo ya kiti, kotia ntalo ya malamu mpe kobakisa matabisi na lisano ya solo mpe bisaleli ya mosala. Ya ofele kozanga kobimisa mbongo na yo.',
+              'Tu commences avec 100 $ en caisse. Chaque jour, une vraie situation de commerce te pose une question. 2 choix. Vois tout de suite si tu gagnes ou si tu coules !',
+              'You start with $100 cash. Every day, a real market dilemma gives you 2 choices. See right away if you profit or go bust!',
+              'Unaanza na $100 taslimu. Kila siku swali la duka linakupa chaguo 2. Ona mara moja ikiwa unapata faida au unaanguka!',
+              'Obandi na 100 $ na kiti. Mokolo na mokolo motuna ya zando epesi yo maponami 2. Mona noki soki ozwi matabisi to okwi!',
             )}
           </p>
 
-          {/* ─── Bloc d'Actions Ultra-Convertissant (Dual CTA) ─── */}
-          <div className="mt-6 flex flex-col gap-2.5">
-            <button
-              onClick={onSignup}
-              className="btn-primary w-full py-4 text-base font-extrabold shadow-lg shadow-gold/20 flex items-center justify-center gap-2 transition hover:brightness-105 active:scale-[0.98]"
-            >
-              <span>{L('Créer mon compte gratuit', 'Create free account', 'Fungua akaunti ya bure', 'Fongola kónti ya ofele')}</span>
-              <span className="flex items-center gap-1 rounded-full bg-slate-900/20 px-2 py-0.5 text-xs font-extrabold text-slate-900">
-                +{SIGNUP_BONUS} <Gift size={13} />
-              </span>
-            </button>
-
+          {/* Gros Bouton d'action immédiate : Jouer en 1 clic */}
+          <div className="mt-5 flex flex-col gap-2.5">
             <button
               onClick={onStartDemo}
-              className="btn-ghost w-full py-3.5 text-sm font-bold flex items-center justify-center gap-2 transition hover:bg-surface-2"
+              className="btn-primary w-full py-4 text-base font-black shadow-lg shadow-gold/25 flex items-center justify-center gap-2 transition hover:brightness-105 active:scale-[0.98]"
             >
-              <Play size={16} className="fill-gold text-gold" />
+              <Play size={20} className="fill-slate-900 text-slate-900" />
               <span>
                 {L(
-                  'Tester la démo sans inscription (1 clic)',
-                  'Try demo without signing up (1 click)',
-                  'Jaribu bila kujiandikisha (bofya 1)',
-                  'Meka kozanga komikoma (kofina 1)',
+                  'Commencer la partie (Jour 1 · Gratuit)',
+                  'Start the game (Day 1 · Free)',
+                  'Anza mchezo (Siku 1 · Bure)',
+                  'Banda lisano (Mokolo 1 · Ofele)',
                 )}
               </span>
             </button>
 
-            <p className="mt-1 text-xs text-muted">
-              {L('Déjà inscrit ?', 'Already registered?', 'Tayari unayo akaunti?', 'Osilá komikoma?')}{' '}
+            <div className="flex items-center justify-center gap-4 pt-1 text-xs text-muted">
+              <button
+                onClick={onSignup}
+                className="font-bold text-ink underline-offset-4 hover:underline flex items-center gap-1"
+              >
+                <Gift size={13} className="text-gold" />
+                <span>{L(`S'inscrire (+${SIGNUP_BONUS} KaziCoins)`, `Sign up (+${SIGNUP_BONUS} coins)`, `Kujisajili (+${SIGNUP_BONUS} sarafu)`, `Komikoma (+${SIGNUP_BONUS} KaziCoins)`)}</span>
+              </button>
+              <span>·</span>
               <button
                 onClick={onLogin}
                 className="font-bold text-gold underline-offset-4 hover:underline"
               >
-                {L('Se connecter →', 'Log in →', 'Ingia →', 'Kokɔta →')}
+                {L('Déjà inscrit ? Se connecter', 'Already registered? Log in', 'Tayari una akaunti? Ingia', 'Osilá komikoma? Kokɔta')}
               </button>
-            </p>
+            </div>
           </div>
         </div>
 
-        {/* ─── Barre de Réassurance / Preuve Sociale ─── */}
-        <div className="grid grid-cols-3 border-t border-line/60 bg-surface-2/30 px-3 py-3 text-center">
+        {/* ─── Barre de Réassurance ─── */}
+        <div className="grid grid-cols-3 border-t border-line/60 bg-surface-2/40 px-3 py-2.5 text-center text-[11px]">
           <div className="flex flex-col items-center">
-            <ShieldCheck size={18} className="text-emerald" />
-            <span className="mt-1 text-[11px] font-extrabold text-ink">
-              {L('100% Gratuit', '100% Free', 'Bure 100%', 'Ofele 100%')}
-            </span>
-            <span className="text-[10px] text-muted">
-              {L('Sans pub ni CB', 'No ads or card', 'Bila matangazo', 'Kozanga karte')}
-            </span>
+            <ShieldCheck size={16} className="text-emerald" />
+            <span className="mt-0.5 font-extrabold text-ink">{L('100% Gratuit', '100% Free', 'Bure 100%', 'Ofele 100%')}</span>
+            <span className="text-[10px] text-muted">{L('Sans CB', 'No card', 'Bila kadi', 'Kozanga karte')}</span>
           </div>
           <div className="flex flex-col items-center border-x border-line/50">
-            <WifiOff size={18} className="text-sky" />
-            <span className="mt-1 text-[11px] font-extrabold text-ink">
-              {L('Hors-ligne', 'Offline mode', 'Bila mtandao', 'Kozanga neti')}
-            </span>
-            <span className="text-[10px] text-muted">
-              {L('Économise tes datas', 'Saves mobile data', 'Inaokoa data', 'Ebatelaka megas')}
-            </span>
+            <WifiOff size={16} className="text-sky" />
+            <span className="mt-0.5 font-extrabold text-ink">{L('Hors-ligne', 'Offline', 'Bila mtandao', 'Kozanga neti')}</span>
+            <span className="text-[10px] text-muted">{L('Zéro data', 'Zero data', 'Bila data', 'Megas te')}</span>
           </div>
           <div className="flex flex-col items-center">
-            <Users size={18} className="text-gold" />
-            <span className="mt-1 text-[11px] font-extrabold text-ink">+10 000</span>
-            <span className="text-[10px] text-muted">
-              {L('Commerçants', 'Shop owners', 'Wafanyabiashara', 'Bateki')}
-            </span>
+            <Wallet size={16} className="text-gold" />
+            <span className="mt-0.5 font-extrabold text-ink">{L('Zéro Risque', 'Zero Risk', 'Bila hatari', 'Kozanga likama')}</span>
+            <span className="text-[10px] text-muted">{L('Argent fictif', 'Play money', 'Pesa ya mchezo', 'Mbongo ya lisano')}</span>
           </div>
         </div>
       </section>
 
-      {/* ─── Les 3 Piliers Concrets ─── */}
-      <section className="space-y-3">
-        <h2 className="px-1 text-xs font-extrabold uppercase tracking-wider text-muted">
-          {L(
-            'Tout pour réussir ton business',
-            'Everything to grow your business',
-            'Kila kitu cha kufanikisha biashara yako',
-            'Nyonso mpo mombongo etambola',
+      {/* ─── Démo Interactive : "Comprends en 5 secondes" ─── */}
+      <section className="card p-4 border border-line">
+        <div className="flex items-center justify-between">
+          <p className="text-xs font-black uppercase tracking-wider text-gold flex items-center gap-1.5">
+            <Play size={12} className="fill-gold" />
+            {L('Exemple de question en direct', 'Live sample question', 'Mfano wa swali moja kwa moja', 'Ndakisa ya motuna ya mbalamoko')}
+          </p>
+          {demoChoice && (
+            <button
+              onClick={() => setDemoChoice(null)}
+              className="text-[11px] font-bold text-muted hover:text-ink flex items-center gap-1"
+            >
+              <RotateCcw size={11} /> {L('Recommencer', 'Reset', 'Rudia', 'Zongela')}
+            </button>
           )}
+        </div>
+
+        <div className="mt-3 rounded-2xl bg-surface-2/60 p-3.5 border border-line/50">
+          <div className="flex items-center gap-2.5">
+            <span className="text-2xl">👵</span>
+            <div>
+              <p className="text-xs font-black text-ink">Maman Sarah · {L('Cliente du quartier', 'Neighbourhood customer', 'Mteja wa mtaani', 'Mokiliya ya quartier')}</p>
+              <p className="text-[11px] text-muted">{L('Dilemme de crédit client', 'Customer credit dilemma', 'Deni la mteja', 'Likambo ya nyongo')}</p>
+            </div>
+          </div>
+
+          <p className="mt-2.5 text-xs sm:text-sm font-semibold italic text-ink/90">
+            {L(
+              '« Mon fils est malade, donne-moi le sac de riz de 30 $ à crédit, je te paie samedi quand mon mari rentre. »',
+              '“My son is sick, give me the $30 bag of rice on credit, I will pay you Saturday when my husband gets back.”',
+              '“Mwanangu anaumwa, nipe mfuko wa mchele wa $30 kwa mkopo, nitakulipa Jumamosi mume wangu akirudi.”',
+              '« Mwana na ngai azali na maladi, pesa ngai saki ya loso ya 30 $ na nyongo, nakofuta yo pposo ntango mobali na ngai akozonga. »',
+            )}
+          </p>
+        </div>
+
+        {/* Choix A et B */}
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <button
+            onClick={() => setDemoChoice('a')}
+            className={`rounded-2xl border-2 p-2.5 text-left text-xs font-bold transition active:scale-[0.98] ${
+              demoChoice === 'a'
+                ? 'border-coral bg-coral/15 text-coral'
+                : 'border-line bg-surface hover:border-gold/50 text-ink'
+            }`}
+          >
+            <span className="block text-[10px] font-extrabold uppercase text-coral">Choix A</span>
+            <span className="leading-snug">{L('Accorder le crédit (30 $)', 'Give credit ($30)', 'Mpe mkopo ($30)', 'Pesa nyongo (30 $)')}</span>
+          </button>
+
+          <button
+            onClick={() => setDemoChoice('b')}
+            className={`rounded-2xl border-2 p-2.5 text-left text-xs font-bold transition active:scale-[0.98] ${
+              demoChoice === 'b'
+                ? 'border-emerald bg-emerald/15 text-emerald'
+                : 'border-line bg-surface hover:border-emerald/50 text-ink'
+            }`}
+          >
+            <span className="block text-[10px] font-extrabold uppercase text-emerald">Choix B</span>
+            <span className="leading-snug">{L('Refuser & proposer 1 kg au comptant', 'Refuse & offer 1 kg cash', 'Kataa & uza kilo 1 taslimu', 'Boya & teka kilo 1 na mbongo')}</span>
+          </button>
+        </div>
+
+        {/* Résultat immédiat du choix testé */}
+        {demoChoice && (
+          <motion.div
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            className={`mt-3 rounded-2xl p-3 text-xs ${
+              demoChoice === 'a'
+                ? 'border border-coral/30 bg-coral/10 text-ink'
+                : 'border border-emerald/30 bg-emerald/10 text-ink'
+            }`}
+          >
+            <div className="flex items-center gap-1.5 font-black">
+              {demoChoice === 'a' ? (
+                <>
+                  <XCircle size={15} className="text-coral shrink-0" />
+                  <span className="text-coral">{L('Mauvais choix ! −30 $ en caisse', 'Bad choice! −$30 cash', 'Uamuzi mbaya! −$30 kashani', 'Mokanisi mabe! −30 $ na kiti')}</span>
+                </>
+              ) : (
+                <>
+                  <CheckCircle2 size={15} className="text-emerald shrink-0" />
+                  <span className="text-emerald">{L('Excellent choix ! Caisse protégée & +3 $', 'Great choice! Cash safe & +$3', 'Uamuzi mzuri! Pesa salama & +$3', 'Mokanisi malamu! Mbongo ebatelami & +3 $')}</span>
+                </>
+              )}
+            </div>
+
+            <p className="mt-1 text-[11px] leading-relaxed text-ink/80">
+              {demoChoice === 'a'
+                ? L(
+                    'Samedi arrive, le mari n’a pas été payé. Tu as un trou de 30 $ et tu ne peux plus réapprovisionner ton stock !',
+                    'Saturday arrives, the husband wasn’t paid. You have a $30 cash hole and can no longer restock!',
+                    'Jumamosi inafika, mume hajalipwa. Una pengo la $30 na huwezi kununua bidhaa mpya!',
+                    'Mposo ekómi, mobali azwi mbongo te. Ozali na putulu ya 30 $ mpe okoki lisusu kosomba biloko te!',
+                  )
+                : L(
+                    'La cliente a acheté 1 kg avec sa monnaie du jour. Tu as gardé ta caisse saine sans perdre la cliente !',
+                    'The customer bought 1 kg with the cash she had. You kept your cash healthy without losing the customer!',
+                    'Mteja alinunua kilo 1 kwa pesa aliyokuwa nayo. Umelinda pesa zako bila kupoteza mteja!',
+                    'Mokiliya asombaki kilo 1 na mbongo oyo azalaki na yango. Obateli kiti na yo kozanga kobungisa mokiliya!',
+                  )}
+            </p>
+
+            <div className="mt-2 flex items-center gap-1 text-[11px] font-extrabold text-gold">
+              <Lightbulb size={13} className="shrink-0" />
+              <span>
+                {L(
+                  'Leçon : Ne vide jamais ta caisse pour un crédit informel.',
+                  'Lesson: Never empty your cash drawer for informal credit.',
+                  'Somo: Usitoe pesa zote za duka kwa madeni ya mdomo.',
+                  'Liteya: Kobimisa mbongo nyonso ya kiti mpo na nyongo te.',
+                )}
+              </span>
+            </div>
+
+            <button
+              onClick={onStartDemo}
+              className="btn-primary mt-3 w-full py-2.5 text-xs font-black flex items-center justify-center gap-1.5 shadow-sm"
+            >
+              <span>{L('Lancer ma vraie boutique (Jour 1)', 'Launch my real shop (Day 1)', 'Fungua duka langu (Siku 1)', 'Fongola magazi na ngai (Mokolo 1)')}</span>
+              <ArrowRight size={14} />
+            </button>
+          </motion.div>
+        )}
+      </section>
+
+      {/* ─── Les 3 Règles du Jeu (Clarté Totale) ─── */}
+      <section className="card p-4 space-y-3">
+        <h2 className="text-xs font-black uppercase tracking-wider text-muted">
+          {L('Comment jouer en 3 règles simples', 'How to play in 3 simple rules', 'Jinsi ya kucheza kwa kanuni 3', 'Ndenge ya kosakana na mibeko 3')}
         </h2>
 
-        {/* Pilier 1 : Simulation */}
-        <div className="card flex items-start gap-3.5 p-4 transition hover:border-gold/40">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gold/15 text-gold">
-            <Gamepad2 size={22} />
+        <div className="space-y-2.5 text-xs">
+          <div className="flex items-start gap-2.5">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold/20 text-xs font-black text-gold">1</span>
+            <div>
+              <b className="text-ink">{L('Protège ta Caisse :', 'Protect your Cash:', 'Linda Pesa zako:', 'Batela Kiti na yo:')}</b>{' '}
+              <span className="text-ink/80">
+                {L(
+                  'Tu démarres avec 100 $. Si ta caisse tombe à 0 $, c’est la faillite immédiate !',
+                  'You start with $100. If cash hits $0, you go bankrupt immediately!',
+                  'Unaanza na $100. Pesa zikifika $0, umefilisika!',
+                  'Obandi na 100 $. Soki mbongo ekómi 0 $, magazi ekufi!',
+                )}
+              </span>
+            </div>
           </div>
-          <div className="min-w-0">
-            <h3 className="text-sm font-extrabold text-ink">
-              {L('Simulation terrain sur 30 jours', '30-day realistic shop simulation', 'Mchezo wa biashara siku 30', 'Lisano ya mombongo mikolo 30')}
-            </h3>
-            <p className="mt-1 text-xs leading-relaxed text-muted">
-              {L(
-                'Prends des décisions quotidiennes (stock, crédits clients, imprévus) et observe directement tes bénéfices sans risquer un seul franc.',
-                'Make daily business decisions (inventory, customer credit, shocks) and see the direct impact on your cash without risking a single dollar.',
-                'Fanya maamuzi ya kila siku (bidhaa, mikopo, dharura) na uone faida yako bila kupoteza hata pesa moja.',
-                'Zwá mikano ya mokolo na mokolo (biloko, banyongo, mikakatano) mpe mona matabisi kozanga kobungisa mbongo.',
-              )}
-            </p>
-          </div>
-        </div>
 
-        {/* Pilier 2 : Leçons */}
-        <div className="card flex items-start gap-3.5 p-4 transition hover:border-emerald/40">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald/15 text-emerald">
-            <BookOpen size={22} />
+          <div className="flex items-start gap-2.5">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sky/20 text-xs font-black text-sky">2</span>
+            <div>
+              <b className="text-ink">{L('Équilibre Stock & Clients :', 'Balance Stock & Clients:', 'Sawazisha Bidhaa & Wateja:', 'Bongisa Biloko & Bakiliya:')}</b>{' '}
+              <span className="text-ink/80">
+                {L(
+                  'Sans marchandise, pas de ventes. Sans clients satisfaits, pas de chiffre d’affaires.',
+                  'No goods means no sales. Unhappy customers mean zero revenue.',
+                  'Bila bidhaa hakuna mauzo. Bila wateja hakuna mapato.',
+                  'Biloko te, teka te. Bakiliya te, mbongo te.',
+                )}
+              </span>
+            </div>
           </div>
-          <div className="min-w-0">
-            <h3 className="text-sm font-extrabold text-ink">
-              {L('12 leçons concrètes & quiz express', '12 field lessons & quick quizzes', 'Masomo 12 ya vitendo & chemsha bongo', 'Mateya 12 ya solo & mituna ya noki')}
-            </h3>
-            <p className="mt-1 text-xs leading-relaxed text-muted">
-              {L(
-                'Sépare la poche perso de la caisse pro, calcule tes marges nettes et maîtrise le Mobile Money pour éliminer les impayés.',
-                'Separate personal and business cash, compute net profit margins, and master Mobile Money to avoid unpaid debts.',
-                'Tofautisha pesa ya mfuko na ya biashara, piga hesabu ya faida halisi na tumia Mobile Money kuzuia madeni.',
-                'Kabola mbongo ya posho na mbongo ya mombongo, meka matabisi ya solo mpe salela Mobile Money mpo na koboya nyongo.',
-              )}
-            </p>
-          </div>
-        </div>
 
-        {/* Pilier 3 : Outils */}
-        <div className="card flex items-start gap-3.5 p-4 transition hover:border-sky/40">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-sky/15 text-sky">
-            <Calculator size={22} />
-          </div>
-          <div className="min-w-0">
-            <h3 className="text-sm font-extrabold text-ink">
-              {L('Outils de gestion pro pour ta vraie boutique', 'Real tools for your everyday business', 'Vifaa vya kusimamia duka lako', 'Bisaleli ya kobongisa magazi na yo')}
-            </h3>
-            <p className="mt-1 text-xs leading-relaxed text-muted">
-              {L(
-                'Calculateur de prix de vente & marge, simulateur de change (CDF, CFA, GNF) et cahier de caisse exportable.',
-                'Selling price & margin calculator, currency exchange simulator (CDF, CFA, GNF), and exportable daily cash ledger.',
-                'Kikokotoo cha bei na faida, ubadilishaji wa sarafu (CDF, CFA, GNF) na daftari la mapato na matumizi.',
-                'Esaleli ya kotia ntalo na matabisi, kosangisa mbongo ya bapaya (CDF, CFA, GNF) mpe kaye ya kiti ya mombongo.',
-              )}
-            </p>
+          <div className="flex items-start gap-2.5">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald/20 text-xs font-black text-emerald">3</span>
+            <div>
+              <b className="text-ink">{L('Apprends sans risque :', 'Learn risk-free:', 'Jifunze bila hasara:', 'Yekola kozanga kobungisa:')}</b>{' '}
+              <span className="text-ink/80">
+                {L(
+                  'Chaque question te donne une vraie astuce de commerçant à appliquer dans ta vie.',
+                  'Every question gives you a real shop owner tip to apply in real life.',
+                  'Kila swali linakufundisha mbinu halisi ya biashara.',
+                  'Motuna mokomoko epesaka yo mayele ya solo ya mombongo.',
+                )}
+              </span>
+            </div>
           </div>
         </div>
-      </section>
-
-      {/* ─── Témoignage Commerçant / Preuve Sociale ─── */}
-      <section className="card relative overflow-hidden border-emerald/30 bg-gradient-to-br from-emerald/10 via-surface to-surface p-4">
-        <div className="flex items-center gap-1 text-gold">
-          {'★'.repeat(5)}
-        </div>
-        <p className="mt-2 text-xs italic leading-relaxed text-ink/90">
-          {L(
-            '« Avant KaziBoss, je donnais trop de marchandises à crédit et ma caisse était toujours vide à la fin du mois. En 10 jours de simulation, j\'ai enfin compris comment fixer mes prix et protéger mon bénéfice. »',
-            '“Before KaziBoss, I gave too much merchandise on credit and my cash drawer was empty by month-end. In 10 days of simulation, I finally understood how to price my goods and protect my profit.”',
-            '“Kabla ya KaziBoss, nilikuwa nikitoa bidhaa nyingi kwa mkopo na kasha yangu ilikuwa tupu mwisho wa mwezi. Katika siku 10 za kucheza, hatimaye nilielewa jinsi ya kupanga bei na kulinda faida yangu.”',
-            '« Liboso ya KaziBoss, nazalaki kopesa biloko mingi na nyongo mpe kiti na ngai ezalaki pamba na suka ya sanza. Na mikolo 10 ya lisano, nasosolaki ndenge ya kotia ntalo mpe kobatela matabisi na ngai. »',
-          )}
-        </p>
-        <div className="mt-3 flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald/20 text-xs font-extrabold text-emerald">
-            SM
-          </div>
-          <div>
-            <p className="text-xs font-extrabold text-ink leading-tight">Sarah M.</p>
-            <p className="text-[11px] text-muted">
-              {L(
-                'Commerçante prêt-à-porter · Kinshasa',
-                'Retail shop owner · Kinshasa',
-                'Muuza nguo za kisasa · Kinshasa',
-                'Moteki bilamba · Kinshasa',
-              )}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── Appel Final à l'Action ─── */}
-      <section className="card p-5 text-center">
-        <h3 className="text-base font-extrabold">
-          {L(
-            'Prêt à faire décoller ta boutique ?',
-            'Ready to scale your business?',
-            'Uko tayari kukuza biashara yako?',
-            'Olingi mombongo na yo etambola malamu?',
-          )}
-        </h3>
-        <p className="mt-1 text-xs text-muted">
-          {L(
-            'Rejoins des milliers d’entrepreneurs et commence ton apprentissage en 30 secondes.',
-            'Join thousands of entrepreneurs and start learning in 30 seconds.',
-            'Jiunge na maelfu ya wafanyabiashara na anza kujifunza ndani ya sekunde 30.',
-            'Sangisa na bankoto ya bateki mpe banda koyekola na segonde 30.',
-          )}
-        </p>
-        <button
-          onClick={onSignup}
-          className="btn-primary mt-3 w-full py-3.5 text-sm font-extrabold flex items-center justify-center gap-2 shadow-md"
-        >
-          <span>{L('Créer mon compte gratuit', 'Create my free account', 'Fungua akaunti ya bure', 'Fongola kónti ya ofele')}</span>
-          <ArrowRight size={16} />
-        </button>
       </section>
     </motion.div>
   );

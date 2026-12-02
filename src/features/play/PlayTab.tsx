@@ -167,11 +167,12 @@ export default function PlayTab() {
           </p>
         )}
 
-        <SectorPicker selected={sector} onSelect={setSector} onUnlock={unlockSector} />
-
-        <button onClick={begin} className="btn-primary py-4 text-base shadow-md">
-          <Play size={20} className="fill-slate-900" /> {sector ? `${L('Lancer :', 'Start:')} ${getSector(sector)?.name}` : L('Ouvrir ma boutique', 'Open my shop')}
+        <button onClick={begin} className="btn-primary py-4 text-base font-black shadow-lg shadow-gold/25 flex items-center justify-center gap-2">
+          <Play size={20} className="fill-slate-900" />
+          <span>{sector ? `${L('Lancer :', 'Start:')} ${getSector(sector)?.name}` : L('Ouvrir ma boutique (Jour 1)', 'Open my shop (Day 1)')}</span>
         </button>
+
+        <SectorPicker selected={sector} onSelect={setSector} onUnlock={unlockSector} />
 
         {isSupabaseConfigured && !user && (
           <button

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Check, Crown, Lock, Star } from 'lucide-react';
+import { ArrowLeft, Check, Crown, Lock, Star } from 'lucide-react';
 import { useState } from 'react';
 import { COIN_ITEMS } from '../../config/shop';
 import { LEARNING_MODULES, TOTAL_QUIZ_COUNT } from '../../data/content';
@@ -38,7 +38,13 @@ export default function LearnTab() {
   };
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-5">
+      <button
+        onClick={() => goTo('play')}
+        className="inline-flex items-center gap-1.5 self-start text-xs font-bold text-gold hover:underline"
+      >
+        <ArrowLeft size={14} /> {L('← Revenir au jeu principal', '← Back to main game', '← Rudi kwenye mchezo', '← Zonga na lisano')}
+      </button>
       <div className="card flex items-center justify-between p-4">
         <div>
           <p className="text-xs font-bold uppercase tracking-wide text-muted">{L('Ton parcours', 'Your path')}</p>
