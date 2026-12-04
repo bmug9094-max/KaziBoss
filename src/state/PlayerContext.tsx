@@ -43,6 +43,9 @@ export const DEFAULT_PROFILE: PlayerProfile = {
   signupBonus: false,
   savePromptCount: 0,
   savePromptDate: null,
+  certificateFullName: '',
+  certificateId: '',
+  certificateIssuedAt: null,
 };
 
 const STORAGE_KEY = 'profile';
@@ -130,6 +133,9 @@ function progressOf(p: PlayerProfile) {
     lastShareDate: p.lastShareDate,
     shares: p.shares,
     signupBonus: p.signupBonus,
+    certificateFullName: p.certificateFullName,
+    certificateId: p.certificateId,
+    certificateIssuedAt: p.certificateIssuedAt,
   };
 }
 
@@ -167,6 +173,9 @@ function mergeFromRow(local: PlayerProfile, row: ProfileRow): PlayerProfile {
     lastShareDate: laterDate(local.lastShareDate, remote.lastShareDate),
     shares: Math.max(local.shares, remote.shares ?? 0),
     signupBonus: local.signupBonus || Boolean(remote.signupBonus),
+    certificateFullName: remote.certificateFullName ?? local.certificateFullName ?? '',
+    certificateId: remote.certificateId ?? local.certificateId ?? '',
+    certificateIssuedAt: remote.certificateIssuedAt ?? local.certificateIssuedAt ?? null,
   };
 }
 

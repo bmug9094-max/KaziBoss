@@ -1,11 +1,15 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2, Coins, Sparkles, Trophy, X, XCircle } from 'lucide-react';
+import { ArrowRight, Award, CheckCircle2, Coins, Sparkles, Trophy, X, XCircle } from 'lucide-react';
 import { useState } from 'react';
 import { playChime, playSuccess } from '../../lib/sound';
 import { usePlayer } from '../../state/PlayerContext';
 import type { Lesson, ModuleColor, QuizKind } from '../../types';
 import { L } from '../../i18n';
+import { ALL_LESSONS } from '../../data/content';
+import { getOrCreateCertificateId } from '../../lib/certificate';
+import { todayISO } from '../../lib/storage';
 import QuickVote from '../feedback/QuickVote';
+import CertificateModal from '../certificate/CertificateModal';
 
 const KIND_LABEL: Record<QuizKind, string> = {
   qcm: 'Question',
@@ -25,6 +29,8 @@ export default function LessonPlayer({ lesson, moduleColor, onClose }: { lesson:
   const [picked, setPicked] = useState<number | null>(null);
   const [correct, setCorrect] = useState(0);
   const [finished, setFinished] = useState<{ xp: number; coins: number } | null>(null);
+  const [curriculumDone, setCurriculumDone] = useState(false);
+  const [certOpen, setCertOpen] = useState(false);
 
   const inTheory = step < lesson.theory.length;
   const quiz = !inTheory ? lesson.quiz[step - lesson.theory.length] : null;
@@ -51,11 +57,28 @@ export default function LessonPlayer({ lesson, moduleColor, onClose }: { lesson:
     const coins = alreadyDone ? correct : correct * COINS_PER_CORRECT + COMPLETION_BONUS;
     reward(xp, coins);
     recordActivity();
-    update((p) => ({
-      ...p,
-      completedLessons: p.completedLessons.includes(lesson.id) ? p.completedLessons : [...p.completedLessons, lesson.id],
-      stats: { ...p.stats, quizCorrect: p.stats.quizCorrect + correct, quizAnswered: p.stats.quizAnswered + lesson.quiz.length },
-    }));
+
+    const newCompleted = profile.completedLessons.includes(lesson.id)
+      ? profile.completedLessons
+      : [...profile.completedLessons, lesson.id];
+    const isNowAllDone = ALL_LESSONS.every((l) => newCompleted.includes(l.id));
+
+    update((p) => {
+      const certId = isNowAllDone ? (p.certificateId || getOrCreateCertificateId(p)) : p.certificateId;
+      const certDate = isNowAllDone ? (p.certificateIssuedAt || todayISO()) : p.certificateIssuedAt;
+      return {
+        ...p,
+        completedLessons: newCompleted,
+        certificateId: certId,
+        certificateIssuedAt: certDate,
+        stats: { ...p.stats, quizCorrect: p.stats.quizCorrect + correct, quizAnswered: p.stats.quizAnswered + lesson.quiz.length },
+      };
+    });
+
+    if (isNowAllDone) {
+      setCurriculumDone(true);
+    }
+
     setFinished({ xp, coins });
     playSuccess();
     maybePromptSave();
@@ -92,6 +115,30 @@ export default function LessonPlayer({ lesson, moduleColor, onClose }: { lesson:
                   </span>
                 </div>
                 {alreadyDone && <p className="mt-3 text-xs text-muted">{L('Révision : récompenses réduites.', 'Review: reduced rewards.')}</p>}
+                {curriculumDone && (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="mt-5 w-full rounded-2xl border-2 border-gold/70 bg-gradient-to-br from-amber-500/20 via-slate-900 to-slate-950 p-4 text-center shadow-lg"
+                  >
+                    <div className="inline-flex items-center gap-1.5 rounded-full bg-gold/20 px-2.5 py-1 text-xs font-black uppercase text-gold">
+                      <Sparkles size={12} /> {L('Félicitations !', 'Congratulations!')}
+                    </div>
+                    <h3 className="mt-2 text-base font-extrabold text-white">
+                      {L('Tu as terminé tout le parcours KaziBoss !', 'You finished the full KaziBoss curriculum!')}
+                    </h3>
+                    <p className="mt-1 text-xs text-slate-300">
+                      {L('Ton Certificat Officiel LinkedIn est débloqué et vérifié.', 'Your Official LinkedIn Certificate is unlocked and verified.')}
+                    </p>
+                    <button
+                      onClick={() => setCertOpen(true)}
+                      className="mt-3 inline-flex items-center gap-2 rounded-xl bg-gold px-4 py-2.5 text-xs font-extrabold text-slate-950 shadow-md hover:bg-gold-soft transition"
+                    >
+                      <Award size={16} />
+                      <span>{L('🎓 Voir mon Certificat & Ajouter à LinkedIn', '🎓 View Certificate & Add to LinkedIn')}</span>
+                    </button>
+                  </motion.div>
+                )}
                 <div className="mt-6 w-full max-w-xs">
                   <QuickVote
                     id={`lesson:${lesson.id}`}
@@ -176,6 +223,8 @@ export default function LessonPlayer({ lesson, moduleColor, onClose }: { lesson:
           )}
         </div>
       </div>
+
+      <CertificateModal open={certOpen} onClose={() => setCertOpen(false)} />
     </div>
   );
 }

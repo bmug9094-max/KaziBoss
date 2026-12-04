@@ -7,6 +7,8 @@ import { L, usd } from '../../i18n';
 import { goTo } from '../../lib/ui';
 import { usePlayer } from '../../state/PlayerContext';
 import type { Lesson, LearningModule, ModuleColor } from '../../types';
+import CertificateCard from '../certificate/CertificateCard';
+import CertificateModal from '../certificate/CertificateModal';
 import LessonPlayer from './LessonPlayer';
 
 const COLOR: Record<ModuleColor, { bg: string; ring: string; text: string; grad: string }> = {
@@ -22,6 +24,7 @@ const OFFSETS = [0, 56, 0, -56];
 export default function LearnTab() {
   const { profile, module4Unlocked, spendCoins, update, notify } = usePlayer();
   const [active, setActive] = useState<{ lesson: Lesson; module: LearningModule } | null>(null);
+  const [certOpen, setCertOpen] = useState(false);
   const done = new Set(profile.completedLessons);
   const ordered = LEARNING_MODULES.flatMap((m) => m.lessons);
   const totalDone = ordered.filter((l) => done.has(l.id)).length;
@@ -70,6 +73,9 @@ export default function LearnTab() {
           <span className="absolute inset-0 flex items-center justify-center text-xs font-extrabold">{Math.round((totalDone / ordered.length) * 100)}%</span>
         </div>
       </div>
+
+      {/* Carte du Certificat Officiel LinkedIn */}
+      <CertificateCard onOpenModal={() => setCertOpen(true)} />
 
       {LEARNING_MODULES.map((m) => {
         const c = COLOR[m.color];
@@ -143,6 +149,8 @@ export default function LearnTab() {
       })}
 
       {active && <LessonPlayer lesson={active.lesson} moduleColor={active.module.color} onClose={() => setActive(null)} />}
+
+      <CertificateModal open={certOpen} onClose={() => setCertOpen(false)} />
     </div>
   );
 }

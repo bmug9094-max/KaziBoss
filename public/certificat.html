@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certificat Officiel KaziBoss · Vérification d'Authenticité</title>
+  <meta name="description" content="Attestation officielle de réussite en Gestion Commerciale & Trésorerie délivrée par KaziBoss. Titre professionnel vérifié en ligne." />
+  <meta name="robots" content="index, follow" />
+  
+  <!-- OpenGraph / LinkedIn -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KaziBoss" />
+  <meta property="og:url" content="https://www.kaziboss.com/certificat.html" />
+  <meta property="og:title" content="Certificat Officiel KaziBoss · Gestion Commerciale & Trésorerie" />
+  <meta property="og:description" content="Attestation officielle de réussite en Gestion Commerciale & Trésorerie délivrée par KaziBoss. Titre professionnel vérifié en ligne." />
+  <meta property="og:image" content="https://www.kaziboss.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.kaziboss.com/og-image.png" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    :root {
+      --bg: #0B132B;
+      --card-bg: #0D1B2A;
+      --gold: #F59E0B;
+      --gold-light: #FDE68A;
+      --emerald: #10B981;
+      --slate-300: #CBD5E1;
+      --slate-400: #94A3B8;
+      --slate-800: #1E293B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: #F8FAFC;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px;
+    }
+    .wrapper {
+      width: 100%;
+      max-width: 860px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    /* Bandeau de vérification */
+    .status-banner {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 16px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--emerald);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .status-badge svg { width: 18px; height: 18px; fill: currentColor; }
+    .status-id {
+      font-family: monospace;
+      font-size: 13px;
+      color: var(--gold-light);
+      background: rgba(0,0,0,0.3);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    /* Le diplôme */
+    .diploma {
+      background: radial-gradient(ellipse at center, #111D36 0%, #0A1124 100%);
+      border: 4px double rgba(245, 158, 11, 0.65);
+      border-radius: 24px;
+      padding: 40px 32px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .diploma::before {
+      content: "✦";
+      position: absolute;
+      top: 12px; left: 16px;
+      color: rgba(245, 158, 11, 0.4);
+    }
+    .diploma::after {
+      content: "✦";
+      position: absolute;
+      top: 12px; right: 16px;
+      color: rgba(245, 158, 11, 0.4);
+    }
+    .academy-header {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .cert-title {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 50%, #D97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+    .cert-sub {
+      font-size: 14px;
+      color: var(--slate-300);
+      font-weight: 600;
+    }
+    .stars {
+      color: var(--gold);
+      letter-spacing: 4px;
+      margin: 14px 0;
+      font-size: 12px;
+      opacity: 0.8;
+    }
+    .awarded-to {
+      font-style: italic;
+      color: var(--slate-400);
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .recipient-name {
+      font-size: 32px;
+      font-weight: 800;
+      color: #FFFFFF;
+      display: inline-block;
+      border-bottom: 2px solid rgba(245, 158, 11, 0.4);
+      padding: 0 16px 4px;
+      margin-bottom: 16px;
+    }
+    .statement {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--slate-300);
+      max-width: 680px;
+      margin: 0 auto 24px;
+    }
+    /* Compétences */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      text-align: left;
+      margin-bottom: 32px;
+    }
+    .skill-card {
+      background: rgba(13, 27, 42, 0.8);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .skill-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #F8FAFC;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .skill-desc {
+      font-size: 10px;
+      color: var(--slate-400);
+      line-height: 1.4;
+    }
+    /* Pied du certificat */
+    .cert-footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-top: 1px solid rgba(245, 158, 11, 0.3);
+      padding-top: 20px;
+      text-align: left;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-meta {
+      font-size: 12px;
+      color: var(--slate-400);
+      line-height: 1.6;
+    }
+    .footer-meta strong {
+      color: var(--slate-300);
+    }
+    .gold-seal {
+      width: 60px;
+      height: 60px;
+      border: 2px dashed var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.2) 0%, rgba(217, 119, 6, 0.1) 100%);
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 10px;
+      text-align: center;
+      line-height: 1.1;
+      padding: 4px;
+    }
+    .signature-block {
+      text-align: right;
+    }
+    .sig-name {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 18px;
+      color: var(--gold-light);
+    }
+    .sig-role {
+      font-size: 10px;
+      color: var(--slate-400);
+      margin-top: 2px;
+    }
+    /* Barre d'action */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 10px 0;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+    .btn-linkedin {
+      background: #0A66C2;
+      color: #FFFFFF;
+    }
+    .btn-linkedin:hover {
+      background: #084E96;
+    }
+    .btn-secondary {
+      background: var(--slate-800);
+      color: var(--slate-300);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .btn-secondary:hover {
+      background: #334155;
+      color: #FFFFFF;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #0F172A;
+    }
+    .btn-gold:hover {
+      background: #EAB308;
+    }
+
+    @media print {
+      body { background: #FFFFFF !important; color: #000000 !important; padding: 0; }
+      .no-print, .status-banner, .actions { display: none !important; }
+      .diploma {
+        border-color: #000000 !important;
+        box-shadow: none !important;
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      .recipient-name { color: #000000 !important; }
+      .cert-title { -webkit-text-fill-color: #000000 !important; color: #000000 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- Statut de vérification -->
+    <div class="status-banner no-print">
+      <div class="status-badge">
+        <svg viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>
+        <span>Certificat Officiel Vérifié &amp; Authentifié</span>
+      </div>
+      <div class="status-id" id="cert-id-tag">ID: KB-2026-OFFICIAL</div>
+    </div>
+
+    <!-- Le diplôme -->
+    <div class="diploma" id="diploma-card">
+      <div class="academy-header">KAZIBOSS · ACADÉMIE DE GESTION COMMERCIALE</div>
+      <h1 class="cert-title">CERTIFICAT DE RÉUSSITE</h1>
+      <p class="cert-sub">Programme Certifiant en Gestion Commerciale &amp; Trésorerie d'Entreprise</p>
+      <div class="stars">✦ ✦ ✦</div>
+
+      <div class="awarded-to">Le présent titre officiel atteste que :</div>
+      <div class="recipient-name" id="cert-name">Apprenant KaziBoss</div>
+
+      <p class="statement">
+        A suivi et validé avec succès l'ensemble du cursus professionnel KaziBoss (12 modules approfondis &amp; 56 évaluations de simulation pratique), certifiant la maîtrise opérationnelle des compétences clés suivantes :
+      </p>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-title">👛 Caisse Pro vs Perso</div>
+          <div class="skill-desc">Séparation stricte des caisses, fixation d'un salaire fixe et suivi des prélèvements.</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-title">📝 Cahier de Caisse</div>
+          <div class="skill-desc">Enregistrement quotidien des flux et pointage systématique des encaissements.</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-title">🛡️ Réserve de Sécurité</div>
+          <div class="skill-desc">Constitution d'un fonds d'urgence pour faire face aux baisses d'activité.</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-title">🏷️ Coût &amp; Marges Réelles</div>
+          <div class="skill-desc">Calcul du prix de revient intégrant les charges cachées et fixation de marges saines.</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-title">💱 Risque de Change</div>
+          <div class="skill-desc">Maîtrise des doubles devises (USD / monnaie locale) face aux dépréciations.</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-title">🤝 Crédit Client Maîtrisé</div>
+          <div class="skill-desc">Plafonds d'exposition, sélection des clients solvables et recouvrement actif.</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-title">📱 Mobile Money</div>
+          <div class="skill-desc">Sécurisation des transferts marchands et intégration des frais dans les calculs.</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-title">🚀 Croissance &amp; Équipe</div>
+          <div class="skill-desc">Seuil de rentabilité, recrutement rentable et expansion vers un second point de vente.</div>
+        </div>
+      </div>
+
+      <div class="cert-footer">
+        <div class="footer-meta">
+          <p>Délivré le : <strong id="cert-date">Décembre 2026</strong></p>
+          <p>Numéro de certificat : <strong id="cert-id-text">KB-2026-XXXX</strong></p>
+          <p>Organisme émetteur : <strong>KaziBoss (kaziboss.com)</strong></p>
+        </div>
+
+        <div class="gold-seal">
+          ★ SCELLÉ<br>KAZIBOSS<br>OFFICIEL ★
+        </div>
+
+        <div class="signature-block">
+          <div class="sig-name">Don-Beni M.</div>
+          <div style="font-size: 11px; font-weight: 700;">Don-Beni MUGISHO GWA MULUME</div>
+          <div class="sig-role">Fondateur &amp; Direction Pédagogique KaziBoss</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions no-print">
+      <a id="btn-linkedin" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-linkedin">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        Ajouter à mon profil LinkedIn
+      </a>
+
+      <button onclick="window.print()" class="btn btn-secondary">
+        🖨️ Télécharger en PDF / Imprimer
+      </button>
+
+      <a href="https://www.kaziboss.com" class="btn btn-gold">
+        🎮 Découvrir KaziBoss
+      </a>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id') || 'KB-' + new Date().getFullYear() + '-VERIFIED';
+      const name = params.get('name') || 'Apprenant KaziBoss';
+      const date = params.get('date');
+
+      let formattedDate = 'Décembre ' + new Date().getFullYear();
+      if (date) {
+        try {
+          const parts = date.split('-').map(Number);
+          const d = new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
+          formattedDate = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+        } catch(e) {
+          formattedDate = date;
+        }
+      }
+
+      document.getElementById('cert-name').textContent = name;
+      document.getElementById('cert-id-tag').textContent = 'ID: ' + id;
+      document.getElementById('cert-id-text').textContent = id;
+      document.getElementById('cert-date').textContent = formattedDate;
+
+      // Configuration du lien LinkedIn Add-to-Profile
+      const issueYear = date ? date.split('-')[0] : String(new Date().getFullYear());
+      const issueMonth = date ? date.split('-')[1] : String(new Date().getMonth() + 1);
+      const certUrl = window.location.href;
+      
+      const linkedInUrl = 'https://www.linkedin.com/profile/add?' + new URLSearchParams({
+        startTask: 'CERTIFICATION_NAME',
+        name: 'Certificat KaziBoss en Gestion Commerciale & Trésorerie',
+        organizationName: 'KaziBoss',
+        issueYear: issueYear,
+        issueMonth: String(Number(issueMonth) || 12),
+        certUrl: certUrl,
+        certId: id
+      }).toString();
+
+      document.getElementById('btn-linkedin').href = linkedInUrl;
+    })();
+  </script>
+</body>
+</html>

@@ -107,6 +107,7 @@ export const BADGES: BadgeDef[] = [
   { id: 'xp1000', emoji: '⚡', name: L('Mille éclairs', 'Thousand sparks'), description: L('Cumuler 1 000 XP', 'Earn 1,000 XP'), test: (p) => p.xp >= 1000 },
   { id: 'ambassador', emoji: '📣', name: L('Ambassadeur', 'Ambassador'), description: L('Partager KaziBoss 5 fois', 'Share KaziBoss 5 times'), test: (p) => p.shares >= 5 },
   { id: 'exporter', emoji: '🚢', name: L('Exportateur', 'Exporter'), description: L('Obtenir le Pack Agri-Business & Import-Export', 'Get the Agri-Business & Import-Export Pack'), test: (p) => p.unlockedPacks.includes('agri_import') },
+  { id: 'graduate', emoji: '🎓', name: L('Diplômé KaziBoss', 'KaziBoss Graduate'), description: L('Terminer l’apprentissage et débloquer le certificat officiel LinkedIn', 'Finish the full curriculum and unlock the official LinkedIn certificate'), test: (p) => LEARNING_MODULES.flatMap((m) => m.lessons).every((l) => p.completedLessons.includes(l.id)) },
 ];
 
 export function newlyEarnedBadges(p: PlayerProfile): BadgeDef[] {

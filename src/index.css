@@ -80,3 +80,32 @@ html.light {
 .no-scrollbar {
   scrollbar-width: none;
 }
+
+@media print {
+  body {
+    background: #0B132B !important;
+    color: #F8FAFC !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .no-print, nav, header, #splash, .toasts {
+    display: none !important;
+  }
+  #printable-certificate {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    background: #0B132B !important;
+    color: #F8FAFC !important;
+    z-index: 99999 !important;
+    padding: 32px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    page-break-inside: avoid !important;
+  }
+}

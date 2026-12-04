@@ -33,6 +33,8 @@ import BuyerSheet, { type BuyerInfo } from './BuyerSheet';
 import InviteCard from './InviteCard';
 import Leaderboard from './Leaderboard';
 import { L, LANG, LANGUAGES, LOCALE, setLang } from '../../i18n';
+import CertificateCard from '../certificate/CertificateCard';
+import CertificateModal from '../certificate/CertificateModal';
 
 export default function ProfileTab() {
   const {
@@ -56,6 +58,7 @@ export default function ProfileTab() {
   const [paying, setPaying] = useState<PremiumPack['id'] | null>(null);
   const [buying, setBuying] = useState<PremiumPack | null>(null);
   const [restoring, setRestoring] = useState(false);
+  const [certModalOpen, setCertModalOpen] = useState(false);
   const lvl = levelInfo(profile.xp);
   const streak = displayStreak(profile);
   const initials = profile.username.slice(0, 2).toUpperCase();
@@ -190,6 +193,17 @@ export default function ProfileTab() {
               </button>
             </div>
           ))}
+      </section>
+
+      {/* Certification LinkedIn */}
+      <section className="space-y-2">
+        <div className="flex items-center justify-between px-1">
+          <h2 className="text-xs font-extrabold uppercase tracking-wide text-muted">
+            {L('Certification Professionnelle', 'Professional Certification')}
+          </h2>
+          <span className="text-[11px] font-bold text-gold">LinkedIn</span>
+        </div>
+        <CertificateCard onOpenModal={() => setCertModalOpen(true)} />
       </section>
 
       {/* Badges */}
@@ -443,6 +457,8 @@ export default function ProfileTab() {
         onClose={() => setBuying(null)}
         onConfirm={confirmPurchase}
       />
+
+      <CertificateModal open={certModalOpen} onClose={() => setCertModalOpen(false)} />
     </div>
   );
 }

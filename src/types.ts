@@ -138,4 +138,10 @@ export interface PlayerProfile {
   /** Invitations « sauvegarde ta progression » déjà montrées (au plus 1 par jour, 5 au total) */
   savePromptCount: number;
   savePromptDate: string | null;
+  /** Nom complet officiel pour le certificat LinkedIn (ex: Don-Beni Mugisho) */
+  certificateFullName?: string;
+  /** Identifiant unique de certificat généré lors de la validation du parcours */
+  certificateId?: string;
+  /** Date d'obtention ISO (YYYY-MM-DD) */
+  certificateIssuedAt?: string | null;
 }

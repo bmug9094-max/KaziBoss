@@ -10,6 +10,7 @@ import PasswordRecoverySheet from './features/profile/PasswordRecoverySheet';
 import ProfileTab from './features/profile/ProfileTab';
 import ToolsTab from './features/tools/ToolsTab';
 import FeedbackSheet from './features/feedback/FeedbackSheet';
+import CertificateModal from './features/certificate/CertificateModal';
 import { onGoTo, onOpenAuth, type AuthReason, type AuthMode } from './lib/ui';
 
 const TABS: TabId[] = ['play', 'learn', 'tools', 'profile'];
@@ -26,6 +27,14 @@ export default function App() {
   const pendingAnchor = useRef<string | null>(null);
   const [navTick, setNavTick] = useState(0);
   const [auth, setAuth] = useState<{ open: boolean; reason: AuthReason; mode?: AuthMode }>({ open: false, reason: 'default', mode: 'signup' });
+  const [certDirectOpen, setCertDirectOpen] = useState(() => {
+    try {
+      const p = new URLSearchParams(window.location.search);
+      return p.has('cert') || p.has('certificate') || window.location.pathname.startsWith('/certificat');
+    } catch {
+      return false;
+    }
+  });
 
   // Navigation demandée depuis n'importe quel écran (ex. offre affichée après une faillite).
   useEffect(
@@ -73,6 +82,7 @@ export default function App() {
         <AuthSheet open={auth.open} reason={auth.reason} initialMode={auth.mode} onClose={() => setAuth((a) => ({ ...a, open: false }))} />
         <PasswordRecoverySheet />
         <FeedbackSheet />
+        <CertificateModal open={certDirectOpen} onClose={() => setCertDirectOpen(false)} />
       </div>
     </MotionConfig>
   );
